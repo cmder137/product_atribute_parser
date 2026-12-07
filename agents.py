@@ -1,7 +1,7 @@
 """Two cooperating agents for smartphone and laptop attributes."""
 import re
 
-from attrx.config import norm_attr_name
+from attrx.colors import find_colors
 from attrx.extract import extract_card_full
 from attrx.normalize import norm_value
 from attrx.rules import parse_seller_attributes
@@ -25,6 +25,16 @@ class ParsingAgent:
                                    card.get("seller_attributes"), cat,
                                    card.get("category_name") or CATEGORY.get(cat), mode="rules")
         return result.rows + result.missing
+
+    def search_device_color(self, sources):
+        candidates = []
+        for field, source in sources.items():
+            for clause in re.split(r"[.!?;\n]", source):
+                if ACCESSORY.search(clause) or not re.search(r"цвет корпуса|цвет\s*:", clause, re.I):
+                    continue
+                for color, start, end in find_colors(clause):
+                    candidates.append((color, field, clause[start:end], clause.strip()))
+        return candidates
 
     def clarify(self, card, requests, model):
         # One clarification round for all unresolved fields of a card.
@@ -76,6 +86,23 @@ def process_card(card, model=None):
     rows = [reviewer.inspect(r, sources) for r in proposals]
     pending = {r["attribute"]: r["reason"] for r in rows if r["status"] != "auto" and r["required"]}
     trace = ["Извлечение по правилам", "Проверка источников, контекста и конфликтов"]
+    if "цвет" in pending and pending["цвет"] != "conflict":
+        candidates = parser.search_device_color(sources)
+        if len({c[0] for c in candidates}) == 1:
+            color, field, raw, context = candidates[0]
+            row = next(r for r in rows if r["attribute"] == "цвет")
+            # Retain explicit conflicts and negations for human review.
+            if not re.search(r"\bне\b", context, re.I) and (
+                    not row["normalized_value"] or row["normalized_value"] == color or
+                    row["reason"] == "accessory_context"):
+                revised = reviewer.inspect({**row, "normalized_value": color, "raw_value": raw,
+                    "source_field": field, "source_span": context, "status": "auto",
+                    "reason": "explicit_device_color", "method": "context_retry", "confidence": 0.85}, sources)
+                rows[rows.index(row)] = revised
+                trace.append("Контролёр запросил цвет корпуса. Агент нашёл явное указание: " + context)
+                if revised["status"] == "auto":
+                    del pending["цвет"]
+
     if pending:
         trace.append("Контролёр запросил уточнение: " + ", ".join(pending))
         if model and model.available:
@@ -89,10 +116,4 @@ def process_card(card, model=None):
                 trace.append("Повторная проверка цитат после ответа модели")
             except ModelError as exc:
                 trace.append(str(exc))
-        else:
-            # Independent search in supplier fields can expose why a decision needs review.
-            pairs = parse_seller_attributes(card.get("seller_attributes"))
-            for key, value in pairs:
-                if norm_attr_name(key) in pending:
-                    trace.append(f"Повторный поиск в полях поставщика: {key}: {value}")
     return rows, trace
