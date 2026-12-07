@@ -1,0 +1,6 @@
+sku_id,title,description,category_id,seller_attributes,supplier
+DEMO-01,"Смартфон Samsung Galaxy S24 8/256 ГБ, черный","Экран 6,2 дюйма. Аккумулятор 4000 мАч.",761,Цвет: белый,Поставщик А
+DEMO-02,Ноутбук Lenovo IdeaPad,"Оперативная память: 16 ГБ
+Накопитель: 512 ГБ
+Процессор: Intel Core i5",987,Бренд: Lenovo,Поставщик Б
+DEMO-03,Смартфон Xiaomi Redmi Note,"В комплекте белый чехол.",761,Бренд: Xiaomi,Поставщик А
