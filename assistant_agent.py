@@ -19,6 +19,10 @@ def answer(question, frame, model=None):
                 tool, mode = choice, "Отчёт выбрала языковая модель"
         except ModelError as exc:
             mode += ". " + str(exc)
+    suppliers = [s for s in frame.supplier.unique() if s and s.casefold() in question.casefold()]
+    if suppliers:
+        frame = frame[frame.supplier.isin(suppliers)]
+        mode += " · " + ", ".join(suppliers)
     if tool == "summary":
         return mode, "Сводка по выбранным карточкам", summary(frame)
     queued = pending(frame)
@@ -28,5 +32,9 @@ def answer(question, frame, model=None):
         return mode, "Решения менеджера", frame.decision.dropna().value_counts().rename("Количество").reset_index()
     column = {"suppliers": "supplier", "attributes": "attribute", "reasons": "reason"}[tool]
     counts = queued[column].value_counts().rename("Количество").reset_index()
+    if not counts.empty:
+        top = counts.iloc[0]
+        mode += f". На первом месте: {top[column]} — {top.iloc[1]} из {len(queued)} ожидающих полей."
     return mode, {"suppliers": "Нагрузка по поставщикам", "attributes": "Атрибуты в очереди",
                   "reasons": "Причины текущей очереди"}[tool], counts
+

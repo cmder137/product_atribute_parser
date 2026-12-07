@@ -61,6 +61,21 @@ class QualityAgent:
                 return {**row, "status": "manual", "reason": "accessory_context"}
         return row
 
+    def check_meaning(self, rows, sources, model):
+        proposed = {r["attribute"]: {"value": r["normalized_value"], "evidence": r["source_span"]}
+                    for r in rows if r["reason"] == "llm_proposal"}
+        if not proposed:
+            return rows
+        verdict = model.ask(
+            'Ты проверяешь принадлежность значения основному устройству, единицы и отрицания. '
+            'Перечисли только полностью подтверждённые поля: {"supported":["название поля"]}.',
+            {"sources": sources, "proposals": proposed})
+        supported = verdict.get("supported", [])
+        if not isinstance(supported, list):
+            supported = []
+        return [{**r, "reason": "llm_supported" if r["attribute"] in supported else "semantic_doubt"}
+                if r["attribute"] in proposed else r for r in rows]
+
     def assess_reply(self, row, item, sources):
         # A model may locate evidence; a manager decides previously ambiguous fields.
         if row["reason"] == "conflict" or not isinstance(item, dict):
@@ -113,7 +128,9 @@ def process_card(card, model=None):
                 found = {i["attribute"]: i for i in items if isinstance(i, dict)
                          and isinstance(i.get("attribute"), str) and i["attribute"] in pending}
                 rows = [reviewer.assess_reply(r, found.get(r["attribute"]), sources) for r in rows]
+                rows = reviewer.check_meaning(rows, sources, model)
                 trace.append("Повторная проверка цитат после ответа модели")
             except ModelError as exc:
                 trace.append(str(exc))
     return rows, trace
+
