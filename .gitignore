@@ -9,3 +9,4 @@ data/raw/
 data/private/
 .cache/
 output/
+.ipynb_checkpoints/
