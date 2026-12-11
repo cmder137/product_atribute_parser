@@ -1,0 +1,273 @@
+{
+  "mode": "smoke",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "CPU",
+  "system": "Windows",
+  "python": "3.12.4",
+  "versions": {
+    "torch": "2.14.0",
+    "transformers": "4.52.4",
+    "peft": "0.15.2",
+    "accelerate": "1.7.0"
+  },
+  "dtype": "torch.float32",
+  "nf4": false,
+  "seed": 42,
+  "train_examples": 3,
+  "training_statuses": {
+    "found": 1,
+    "missing": 1,
+    "conflict": 1
+  },
+  "trainable_parameters": 540672,
+  "optimizer_steps": 3,
+  "loss_by_step": [
+    1.8688163757324219,
+    1.096389889717102,
+    1.1179865598678589
+  ],
+  "validation_skus": [
+    "30067461",
+    "401261893",
+    "scenario-9"
+  ],
+  "rules_same_examples": {
+    "counts": {
+      "total": 3,
+      "status_ok": 3,
+      "predicted_found": 1,
+      "expected_found": 1,
+      "matched_values": 1,
+      "missing_total": 1,
+      "conflict_total": 1,
+      "missing_ok": 1,
+      "conflict_ok": 1,
+      "valid_schema": 2,
+      "json_objects": 3,
+      "unsupported_found": 0,
+      "strict_answer_ok": 2
+    },
+    "status_accuracy": 1.0,
+    "schema_valid_rate": 0.6667,
+    "json_object_rate": 1.0,
+    "unsupported_found_rate": 0.0,
+    "value_precision": 1.0,
+    "value_recall": 1.0,
+    "value_f1": 1.0,
+    "strict_answer_accuracy": 0.6667,
+    "errors": [
+      {
+        "sku": "scenario-9",
+        "attribute": "накопитель",
+        "expected": {
+          "status": "conflict",
+          "value": null,
+          "evidence": [
+            {
+              "field": "description",
+              "quote": "SSD 512 ГБ"
+            },
+            {
+              "field": "seller_attributes",
+              "quote": "1 ТБ"
+            }
+          ]
+        },
+        "prediction": {
+          "status": "conflict",
+          "value": null,
+          "evidence": []
+        }
+      }
+    ]
+  },
+  "validation_attributes": [
+    "диагональ экрана",
+    "оперативная память",
+    "накопитель"
+  ],
+  "before": {
+    "validation_loss": 1.267419974009196,
+    "counts": {
+      "total": 3,
+      "status_ok": 0,
+      "predicted_found": 0,
+      "expected_found": 1,
+      "matched_values": 0,
+      "missing_total": 1,
+      "conflict_total": 1,
+      "missing_ok": 0,
+      "conflict_ok": 0,
+      "valid_schema": 0,
+      "json_objects": 0,
+      "unsupported_found": 0,
+      "strict_answer_ok": 0
+    },
+    "status_accuracy": 0.0,
+    "schema_valid_rate": 0.0,
+    "json_object_rate": 0.0,
+    "unsupported_found_rate": null,
+    "value_precision": null,
+    "value_recall": 0.0,
+    "value_f1": 0.0,
+    "strict_answer_accuracy": 0.0,
+    "errors": [
+      {
+        "sku": "30067461",
+        "attribute": "диагональ экрана",
+        "expected": {
+          "status": "found",
+          "value": "15.6\"",
+          "evidence": [
+            {
+              "field": "description",
+              "quote": "15,6-дюймовым"
+            }
+          ]
+        },
+        "prediction": {
+          "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"39.6 см\"}, \"evidence\": \"Диагональ экрана модели Huawei MateBook D15/15.6\\\"/Core i3-1115G4/8/256/NoOS/Space Gray (53013SDV)\"}]\n\n[{\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": null, \"evidence\": \"\"}]"
+        }
+      },
+      {
+        "sku": "401261893",
+        "attribute": "оперативная память",
+        "expected": {
+          "status": "missing",
+          "value": null,
+          "evidence": []
+        },
+        "prediction": {
+          "invalid_output": "[{\"status\": \"found\", \"value\": \"512 GB SSD\", \"evidence\": \"512 GB SSD\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": \"1 TB HDD\", \"evidence\": \"1 TB HDD\"}]"
+        }
+      },
+      {
+        "sku": "scenario-9",
+        "attribute": "накопитель",
+        "expected": {
+          "status": "conflict",
+          "value": null,
+          "evidence": [
+            {
+              "field": "description",
+              "quote": "SSD 512 ГБ"
+            },
+            {
+              "field": "seller_attributes",
+              "quote": "1 ТБ"
+            }
+          ]
+        },
+        "prediction": {
+          "invalid_output": "[{\"field\":\"status\",\"value\":\"available\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"},{\"field\":\"status\",\"value\":\"missing\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"}]"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"39.6 см\"}, \"evidence\": \"Диагональ экрана модели Huawei MateBook D15/15.6\\\"/Core i3-1115G4/8/256/NoOS/Space Gray (53013SDV)\"}]\n\n[{\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": null, \"evidence\": \"\"}]"
+      },
+      {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"512 GB SSD\", \"evidence\": \"512 GB SSD\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": \"1 TB HDD\", \"evidence\": \"1 TB HDD\"}]"
+      },
+      {
+        "invalid_output": "[{\"field\":\"status\",\"value\":\"available\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"},{\"field\":\"status\",\"value\":\"missing\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"}]"
+      }
+    ],
+    "seconds": 60.0
+  },
+  "after_reload": {
+    "validation_loss": 0.7894279758135477,
+    "counts": {
+      "total": 3,
+      "status_ok": 0,
+      "predicted_found": 0,
+      "expected_found": 1,
+      "matched_values": 0,
+      "missing_total": 1,
+      "conflict_total": 1,
+      "missing_ok": 0,
+      "conflict_ok": 0,
+      "valid_schema": 0,
+      "json_objects": 0,
+      "unsupported_found": 0,
+      "strict_answer_ok": 0
+    },
+    "status_accuracy": 0.0,
+    "schema_valid_rate": 0.0,
+    "json_object_rate": 0.0,
+    "unsupported_found_rate": null,
+    "value_precision": null,
+    "value_recall": 0.0,
+    "value_f1": 0.0,
+    "strict_answer_accuracy": 0.0,
+    "errors": [
+      {
+        "sku": "30067461",
+        "attribute": "диагональ экрана",
+        "expected": {
+          "status": "found",
+          "value": "15.6\"",
+          "evidence": [
+            {
+              "field": "description",
+              "quote": "15,6-дюймовым"
+            }
+          ]
+        },
+        "prediction": {
+          "invalid_output": "```json\n[\n    {\n        \"status\": \"found\",\n        \"value\": \"16,9х357,8х229,9 мм\",\n        \"evidence\": \"Для found\"\n    },\n    {\n        \"status\": \"missing\",\n        \"value\": \"\",\n        \"evidence\": \"\"\n    }\n]\n```"
+        }
+      },
+      {
+        "sku": "401261893",
+        "attribute": "оперативная память",
+        "expected": {
+          "status": "missing",
+          "value": null,
+          "evidence": []
+        },
+        "prediction": {
+          "invalid_output": "```json\n[\n    {\n        \"status\": \"found\",\n        \"value\": \"53014HYG\",\n        \"evidence\": \"53014HYG\"\n    }\n]\n```"
+        }
+      },
+      {
+        "sku": "scenario-9",
+        "attribute": "накопитель",
+        "expected": {
+          "status": "conflict",
+          "value": null,
+          "evidence": [
+            {
+              "field": "description",
+              "quote": "SSD 512 ГБ"
+            },
+            {
+              "field": "seller_attributes",
+              "quote": "1 ТБ"
+            }
+          ]
+        },
+        "prediction": {
+          "invalid_output": "```json\n[\n    {\n        \"status\": \"found\",\n        \"value\": \"Накопитель: 1 ТБ\",\n        \"evidence\": \"Да\"\n    }\n]\n```"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "invalid_output": "```json\n[\n    {\n        \"status\": \"found\",\n        \"value\": \"16,9х357,8х229,9 мм\",\n        \"evidence\": \"Для found\"\n    },\n    {\n        \"status\": \"missing\",\n        \"value\": \"\",\n        \"evidence\": \"\"\n    }\n]\n```"
+      },
+      {
+        "invalid_output": "```json\n[\n    {\n        \"status\": \"found\",\n        \"value\": \"53014HYG\",\n        \"evidence\": \"53014HYG\"\n    }\n]\n```"
+      },
+      {
+        "invalid_output": "```json\n[\n    {\n        \"status\": \"found\",\n        \"value\": \"Накопитель: 1 ТБ\",\n        \"evidence\": \"Да\"\n    }\n]\n```"
+      }
+    ],
+    "seconds": 66.69
+  },
+  "seconds": 180.4,
+  "adapter_sha256": "bed1d0eb1eea95b21a05d9c4a1797ba15a29f9b830ed22f7551c663f1e90b225",
+  "peak_cuda_mib": null
+}
