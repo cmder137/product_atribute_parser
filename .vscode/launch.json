@@ -6,7 +6,12 @@
       "type": "debugpy",
       "request": "launch",
       "module": "streamlit",
-      "args": ["run", "app.py", "--server.address=127.0.0.1"],
+      "args": [
+        "run",
+        "app.py",
+        "--server.address=127.0.0.1",
+        "--server.port=8511"
+      ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
     }
