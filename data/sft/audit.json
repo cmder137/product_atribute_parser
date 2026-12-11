@@ -1,0 +1,95 @@
+{
+  "source_cards": 1000,
+  "unique_normalized_titles": 970,
+  "empty_titles": 0,
+  "empty_descriptions": 0,
+  "categories": {
+    "Смартфоны": 500,
+    "Ноутбуки": 500
+  },
+  "splits": {
+    "train": {
+      "source_cards": 708,
+      "examples": 2195,
+      "origin": {
+        "source_excerpt": 56,
+        "authored_scenario": 8,
+        "weak_title": 2131
+      },
+      "status": {
+        "found": 2182,
+        "missing": 11,
+        "conflict": 2
+      },
+      "groups": [
+        "acer",
+        "apple",
+        "asus",
+        "blackview",
+        "colorful",
+        "digma",
+        "digma pro",
+        "echips",
+        "gigabyte",
+        "google",
+        "haier",
+        "hiper",
+        "hp",
+        "infinix",
+        "inoi",
+        "irbis",
+        "machcreator",
+        "machenike",
+        "maibenben",
+        "oneplus",
+        "oppo",
+        "osio",
+        "poco",
+        "redmi",
+        "samsung",
+        "skyx",
+        "tecno",
+        "thunderobot",
+        "xiaomi"
+      ]
+    },
+    "validation": {
+      "source_cards": 145,
+      "examples": 511,
+      "origin": {
+        "source_excerpt": 24,
+        "authored_scenario": 6,
+        "weak_title": 481
+      },
+      "status": {
+        "found": 504,
+        "missing": 5,
+        "conflict": 2
+      },
+      "groups": [
+        "huawei",
+        "msi",
+        "vivo"
+      ]
+    },
+    "test": {
+      "source_cards": 147,
+      "examples": 538,
+      "origin": {
+        "source_excerpt": 24,
+        "authored_scenario": 6,
+        "weak_title": 508
+      },
+      "status": {
+        "found": 530,
+        "missing": 6,
+        "conflict": 2
+      },
+      "groups": [
+        "honor",
+        "lenovo",
+        "realme"
+      ]
+    }
+  }
+}
