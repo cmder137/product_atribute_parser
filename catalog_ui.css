@@ -1,0 +1,30 @@
+.block-container {max-width: 76rem; padding-top: 3rem; padding-bottom: 4rem}
+[data-testid="stSidebar"] {background: #15161b; border-right: 1px solid #303139}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top: 2.8rem}
+.workspace {display:flex;align-items:center;gap:.7rem;font-size:1.06rem;font-weight:650;margin-bottom:1.3rem}
+.workspace-mark {background:#aaa0f7;color:#211d35;padding:.18rem .5rem;border-radius:.42rem;font-size:1.2rem}
+h1 {letter-spacing:-.045em;font-size:2.15rem;font-weight:650}
+h3 {letter-spacing:-.025em;font-size:1.1rem}
+.crumb,.meta,.legend {color:#b0b0bd;font-size:.85rem}
+.crumb {margin:0 0 .5rem;overflow-wrap:anywhere}
+.hero {padding:.35rem 0 .5rem}
+.hero strong {display:block;font-size:clamp(2.8rem,5vw,4rem);font-weight:600;letter-spacing:-.055em;line-height:1.1}
+.hero small {color:#bfb9f9;font-size:.93rem}
+.progress-track {display:flex;height:.55rem;border-radius:1rem;background:#343540;overflow:hidden;margin:.9rem 0}
+.auto,.done,.waiting {min-width:0}
+.auto {background:#84b7a5}.done {background:#9aa6ce}.waiting {background:#a396ec}
+.legend {display:flex;gap:.5rem 1.3rem;flex-wrap:wrap}
+.legend i {display:inline-block;width:.56rem;height:.56rem;border-radius:50%;margin-right:.32rem}
+.breakdown {margin:.5rem 0 1rem;max-height:21rem;overflow:auto}
+.break-row {display:grid;grid-template-columns:minmax(8rem,1fr) minmax(3rem,1fr) 4rem;align-items:center;gap:.7rem;padding:.47rem 0}
+.break-row span {overflow-wrap:anywhere;font-size:.9rem}
+.break-row b {text-align:right;font-variant-numeric:tabular-nums;font-size:.87rem}
+.bar {height:.38rem;background:#303039;border-radius:1rem;overflow:hidden}
+.bar i {display:block;height:100%;background:#a396ec}
+[data-testid="stMetricValue"] {font-size:1.6rem;font-variant-numeric:tabular-nums}
+[data-testid="stVerticalBlockBorderWrapper"] {border-color:#32323c!important}
+[data-testid="stSidebar"] button {justify-content:flex-start}
+button[kind="primary"] {background:#6854ad;border-color:#8977cb;color:#fff}
+button[kind="primary"]:hover {background:#7562b8;border-color:#c6baf4;color:#fff}
+button:focus-visible {outline:2px solid #d3c8ff;outline-offset:2px}
+@media(max-width:640px){.block-container{padding:3.2rem 1rem}.break-row{grid-template-columns:minmax(6rem,1fr) minmax(2rem,.6fr) 3rem}}
