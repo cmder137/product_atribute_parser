@@ -1,0 +1,8 @@
+# Install a CPU or CUDA PyTorch build first (see README.md).
+-r ../requirements.txt
+transformers==4.52.4
+peft==0.15.2
+accelerate==1.7.0
+safetensors==0.8.0
+tokenizers==0.21.4
+huggingface-hub==0.36.2

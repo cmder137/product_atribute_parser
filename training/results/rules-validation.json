@@ -9,9 +9,15 @@
     "conflict_total": 2,
     "missing_ok": 5,
     "conflict_ok": 2,
+    "valid_schema": 27,
+    "json_objects": 30,
+    "unsupported_found": 0,
     "strict_answer_ok": 17
   },
   "status_accuracy": 0.9333,
+  "schema_valid_rate": 0.9,
+  "json_object_rate": 1.0,
+  "unsupported_found_rate": 0.0,
   "value_precision": 1.0,
   "value_recall": 0.913,
   "value_f1": 0.9545,
@@ -317,5 +323,6 @@
         ]
       }
     }
-  ]
+  ],
+  "seconds": 0.047
 }
