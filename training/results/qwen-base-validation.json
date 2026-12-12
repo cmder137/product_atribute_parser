@@ -1,0 +1,752 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "nf4": false,
+  "seed": 42,
+  "threads": 3,
+  "max_new_tokens": 120,
+  "versions": {
+    "torch": "2.14.0",
+    "transformers": "4.52.4",
+    "accelerate": "1.7.0"
+  },
+  "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "validation_examples": 30,
+  "examples": [
+    [
+      "30067461",
+      "диагональ экрана"
+    ],
+    [
+      "401261893",
+      "оперативная память"
+    ],
+    [
+      "30092426",
+      "накопитель"
+    ],
+    [
+      "4254104",
+      "цвет"
+    ],
+    [
+      "401169207",
+      "диагональ экрана"
+    ],
+    [
+      "400686258",
+      "оперативная память"
+    ],
+    [
+      "30089012",
+      "цвет"
+    ],
+    [
+      "401249649",
+      "процессор"
+    ],
+    [
+      "30072071",
+      "накопитель"
+    ],
+    [
+      "400258864",
+      "процессор"
+    ],
+    [
+      "30066685",
+      "диагональ экрана"
+    ],
+    [
+      "400502014",
+      "оперативная память"
+    ],
+    [
+      "400108476",
+      "оперативная память"
+    ],
+    [
+      "4205491",
+      "встроенная память"
+    ],
+    [
+      "400405669",
+      "цвет"
+    ],
+    [
+      "400288129",
+      "модель"
+    ],
+    [
+      "400514237",
+      "оперативная память"
+    ],
+    [
+      "400339748",
+      "встроенная память"
+    ],
+    [
+      "30081479",
+      "цвет"
+    ],
+    [
+      "400407207",
+      "встроенная память"
+    ],
+    [
+      "400624608",
+      "диагональ экрана"
+    ],
+    [
+      "400624669",
+      "емкость аккумулятора"
+    ],
+    [
+      "400407202",
+      "цвет"
+    ],
+    [
+      "400478532",
+      "оперативная память"
+    ],
+    [
+      "scenario-9",
+      "накопитель"
+    ],
+    [
+      "scenario-10",
+      "диагональ экрана"
+    ],
+    [
+      "scenario-11",
+      "цвет"
+    ],
+    [
+      "scenario-12",
+      "цвет"
+    ],
+    [
+      "scenario-13",
+      "оперативная память"
+    ],
+    [
+      "scenario-14",
+      "емкость аккумулятора"
+    ]
+  ],
+  "seconds": 719.08,
+  "validation_loss": 1.3435414175192515,
+  "counts": {
+    "total": 30,
+    "status_ok": 0,
+    "predicted_found": 0,
+    "expected_found": 23,
+    "matched_values": 0,
+    "missing_total": 5,
+    "conflict_total": 2,
+    "missing_ok": 0,
+    "conflict_ok": 0,
+    "valid_schema": 0,
+    "json_objects": 0,
+    "unsupported_found": 0,
+    "strict_answer_ok": 0
+  },
+  "status_accuracy": 0.0,
+  "schema_valid_rate": 0.0,
+  "json_object_rate": 0.0,
+  "unsupported_found_rate": null,
+  "value_precision": null,
+  "value_recall": 0.0,
+  "value_f1": 0.0,
+  "strict_answer_accuracy": 0.0,
+  "errors": [
+    {
+      "sku": "30067461",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "15,6-дюймовым"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"39.6 см\"}, \"evidence\": \"Диагональ экрана модели Huawei MateBook D15/15.6\\\"/Core i3-1115G4/8/256/NoOS/Space Gray (53013SDV)\"}]\n\n[{\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": null, \"evidence\": \"\"}]"
+      }
+    },
+    {
+      "sku": "401261893",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"512 GB SSD\", \"evidence\": \"512 GB SSD\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": \"1 TB HDD\", \"evidence\": \"1 TB HDD\"}]"
+      }
+    },
+    {
+      "sku": "30092426",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "found",
+        "value": "1 ТБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "32/1TB"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"накопитель\", \"evidence\": \"накопитель\"}]"
+      }
+    },
+    {
+      "sku": "4254104",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Космический Серый"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"красный\", \"evidence\": \"Цвет красный\"}]"
+      }
+    },
+    {
+      "sku": "401169207",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "15.6 дюймов"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"15.6\"}}]"
+      }
+    },
+    {
+      "sku": "400686258",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"Pc with 16 GB RAM and 1 TB SSD\", \"evidence\": \"Intel Core 7 240H processor, NVIDIA GeForce RTX 5050 graphics card, 15.6-inch 1920x1080 144Hz IPS display\"}]"
+      }
+    },
+    {
+      "sku": "30089012",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Space Gray"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"53014BSB\", \"evidence\": \"дюйма\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"conflict\", \"value\": [\"Цвет: 53014BSB\"], \"evidence\": \"[null]\"}]"
+      }
+    },
+    {
+      "sku": "401249649",
+      "attribute": "процессор",
+      "expected": {
+        "status": "found",
+        "value": "Intel Core 5 120U",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Intel Core 5 120U"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"Intel Core 5 120U\", \"evidence\": \"Intel Core 5 120U\"}]"
+      }
+    },
+    {
+      "sku": "30072071",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "found",
+        "value": "1 ТБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16/1TB"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": {\"evidence\": \"[\\\"нагрузка\\\", \\\"для\\\", \\\"цвета\\\", \\\"батарея\\\", \\\"диапазон\\\", \\\"дюйма\\\", \\\"мАч\\\"]\"]}]\n\nnull\n\nnull"
+      }
+    },
+    {
+      "sku": "400258864",
+      "attribute": "процессор",
+      "expected": {
+        "status": "found",
+        "value": "Core i5 13420H",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Core i5 13420H"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"Core i5 13420H/16/512/Win/космический серый (53013WXA)\", \"evidence\": \"Core i5 13420H/16/512/Win/космический серый (53013WXA)\"}]"
+      }
+    },
+    {
+      "sku": "30066685",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "found",
+        "value": "14\"",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "14\""
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"diagonal_screen_size\",\"quote\":\"53013PET\"}]"
+      }
+    },
+    {
+      "sku": "400502014",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16Гб"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"8GB\", \"evidence\": \"8GB\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": \"NVIDIA RTX 4050\", \"evidence\": \"NVIDIA RTX 4050\"}]"
+      }
+    },
+    {
+      "sku": "400108476",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "8 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "8 Гб оперативной памяти"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"8 Гб оперативной памяти\", \"evidence\": \"8 Гб оперативной памяти\"}]"
+      }
+    },
+    {
+      "sku": "4205491",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"null\", \"value\": \"Pамять является важным фактором при выборе смартфона, особенно для пользователей, которые предпочитают легкие устройства.\", \"evidence\": \"\"}]"
+      }
+    },
+    {
+      "sku": "400405669",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "красный",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Nebula Red"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"Цвет: Nebula Red\", \"evidence\": \"Нормализованный текст: Цвет: Nebula Red\"}]"
+      }
+    },
+    {
+      "sku": "400288129",
+      "attribute": "модель",
+      "expected": {
+        "status": "found",
+        "value": "V30 lite",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "V30 lite"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"vivo V30 lite 8/128GB Кристаллический черный\", \"evidence\": \"\"}]"
+      }
+    },
+    {
+      "sku": "400514237",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "12 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Оперативная память 12 Гб"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"12 Гб\", \"evidence\": \"Оперативная память 12 Гб гарантирует быструю обработку приложений.\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": null}, {\"status\": \"conflict\", \"value\": [\"null\", \"два противоречащих цитаты\"], \"evidence\": \"[{\\\"field\\\":\\\"title\\\",\\\"quote\\\":\\\"Смартфон Huawei Nova 14 12/256Gb"
+      }
+    },
+    {
+      "sku": "400339748",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16/512GB"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"null\", \"value\": \"pамять\"}, {\"status\": \"null\", \"value\": \"\"}]"
+      }
+    },
+    {
+      "sku": "30081479",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "зеленый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Green"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"Green\", \"evidence\": \"green\"}]"
+      }
+    },
+    {
+      "sku": "400407207",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "512GB"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"null\", \"value\": \"null\", \"evidence\": \"\"}]"
+      }
+    },
+    {
+      "sku": "400624608",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "found",
+        "value": "6.7\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "6,7-дюймовым"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"13.3\"}, \"evidence\": \"Диагональ экрана смартфона Huawei Nova 14 12/512GB Black составляет 13.3 ГБ.\"}]"
+      }
+    },
+    {
+      "sku": "400624669",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"status\",\"value\":\"неизвестен\"},{\"field\":\"evidence\",\"value\":\"null\"},{\"field\":\"evidence\",\"value\":\"дословная цитата: \"Монтируя смартфон Huawei Pura 80 Ultra 16/512 черный, я заметил, что аккумулятор имеет размер 3.7 ГБ.\"}]"
+      }
+    },
+    {
+      "sku": "400407202",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "белый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "White"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"found\", \"value\": \"white\", \"evidence\": \"Нормализованный значок: белый\"}]"
+      }
+    },
+    {
+      "sku": "400478532",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "12 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "12/512GB"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"status\": \"null\", \"value\": \"Pleasantly priced for a new smartphone.\", \"evidence\": \"\"}]"
+      }
+    },
+    {
+      "sku": "scenario-9",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "SSD 512 ГБ"
+          },
+          {
+            "field": "seller_attributes",
+            "quote": "1 ТБ"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"status\",\"value\":\"available\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"},{\"field\":\"status\",\"value\":\"missing\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"}]"
+      }
+    },
+    {
+      "sku": "scenario-10",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"diagonal_screen_width\",\"quote\":\"15 дюймов\"}]"
+      }
+    },
+    {
+      "sku": "scenario-11",
+      "attribute": "цвет",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "красный"
+          },
+          {
+            "field": "seller_attributes",
+            "quote": "белый"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"status\":\"found\"},{\"value\":\"Цвет: белый\"},{\"evidence\":\"Цвет: белый\"}]"
+      }
+    },
+    {
+      "sku": "scenario-12",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "графитовый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "графитовый"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"status\":\"found\"},{\"value\":\"Цвет: графитовый\"},{\"evidence\":\"Графитовый цвет\"}]"
+      }
+    },
+    {
+      "sku": "scenario-13",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"status\",\"value\":\"available\"},{\"field\":\"evidence\",\"value\":\"1 GB module sold separately.\"},{\"field\":\"status\",\"value\":\"missing\"},{\"field\":\"evidence\",\"value\":\"The two conflicting options are not provided in the given information.\"}]\""
+      }
+    },
+    {
+      "sku": "scenario-14",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "found",
+        "value": "4800 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "аккумулятора 4800 мАч"
+          }
+        ]
+      },
+      "prediction": {
+        "invalid_output": "[{\"field\":\"status\",\"value\":\"ok\"},{\"field\":\"evidence\",\"value\":\"4800 мАч.\"},{\"field\":\"status\",\"value\":\"null\"},{\"field\":\"evidence\",\"value\":\"null\"},{\"field\":\"status\",\"value\":\"null\"},{\"field\":\"evidence\",\"value\":\"null\"}]"
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"39.6 см\"}, \"evidence\": \"Диагональ экрана модели Huawei MateBook D15/15.6\\\"/Core i3-1115G4/8/256/NoOS/Space Gray (53013SDV)\"}]\n\n[{\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": null, \"evidence\": \"\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"512 GB SSD\", \"evidence\": \"512 GB SSD\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": \"1 TB HDD\", \"evidence\": \"1 TB HDD\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"накопитель\", \"evidence\": \"накопитель\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"красный\", \"evidence\": \"Цвет красный\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"15.6\"}}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"Pc with 16 GB RAM and 1 TB SSD\", \"evidence\": \"Intel Core 7 240H processor, NVIDIA GeForce RTX 5050 graphics card, 15.6-inch 1920x1080 144Hz IPS display\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"53014BSB\", \"evidence\": \"дюйма\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"conflict\", \"value\": [\"Цвет: 53014BSB\"], \"evidence\": \"[null]\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"Intel Core 5 120U\", \"evidence\": \"Intel Core 5 120U\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": {\"evidence\": \"[\\\"нагрузка\\\", \\\"для\\\", \\\"цвета\\\", \\\"батарея\\\", \\\"диапазон\\\", \\\"дюйма\\\", \\\"мАч\\\"]\"]}]\n\nnull\n\nnull"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"Core i5 13420H/16/512/Win/космический серый (53013WXA)\", \"evidence\": \"Core i5 13420H/16/512/Win/космический серый (53013WXA)\"}]"
+    },
+    {
+      "invalid_output": "[{\"field\":\"diagonal_screen_size\",\"quote\":\"53013PET\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"8GB\", \"evidence\": \"8GB\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": \"\"}, {\"status\": \"found\", \"value\": \"NVIDIA RTX 4050\", \"evidence\": \"NVIDIA RTX 4050\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"8 Гб оперативной памяти\", \"evidence\": \"8 Гб оперативной памяти\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"null\", \"value\": \"Pамять является важным фактором при выборе смартфона, особенно для пользователей, которые предпочитают легкие устройства.\", \"evidence\": \"\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"Цвет: Nebula Red\", \"evidence\": \"Нормализованный текст: Цвет: Nebula Red\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"vivo V30 lite 8/128GB Кристаллический черный\", \"evidence\": \"\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"12 Гб\", \"evidence\": \"Оперативная память 12 Гб гарантирует быструю обработку приложений.\"}, {\"status\": \"missing\", \"value\": null, \"evidence\": null}, {\"status\": \"conflict\", \"value\": [\"null\", \"два противоречащих цитаты\"], \"evidence\": \"[{\\\"field\\\":\\\"title\\\",\\\"quote\\\":\\\"Смартфон Huawei Nova 14 12/256Gb"
+    },
+    {
+      "invalid_output": "[{\"status\": \"null\", \"value\": \"pамять\"}, {\"status\": \"null\", \"value\": \"\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"Green\", \"evidence\": \"green\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"null\", \"value\": \"null\", \"evidence\": \"\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": {\"diagonal\": \"13.3\"}, \"evidence\": \"Диагональ экрана смартфона Huawei Nova 14 12/512GB Black составляет 13.3 ГБ.\"}]"
+    },
+    {
+      "invalid_output": "[{\"field\":\"status\",\"value\":\"неизвестен\"},{\"field\":\"evidence\",\"value\":\"null\"},{\"field\":\"evidence\",\"value\":\"дословная цитата: \"Монтируя смартфон Huawei Pura 80 Ultra 16/512 черный, я заметил, что аккумулятор имеет размер 3.7 ГБ.\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"found\", \"value\": \"white\", \"evidence\": \"Нормализованный значок: белый\"}]"
+    },
+    {
+      "invalid_output": "[{\"status\": \"null\", \"value\": \"Pleasantly priced for a new smartphone.\", \"evidence\": \"\"}]"
+    },
+    {
+      "invalid_output": "[{\"field\":\"status\",\"value\":\"available\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"},{\"field\":\"status\",\"value\":\"missing\"},{\"field\":\"evidence\",\"value\":\"Накопитель: 1 ТБ\"}]"
+    },
+    {
+      "invalid_output": "[{\"field\":\"diagonal_screen_width\",\"quote\":\"15 дюймов\"}]"
+    },
+    {
+      "invalid_output": "[{\"field\":\"status\":\"found\"},{\"value\":\"Цвет: белый\"},{\"evidence\":\"Цвет: белый\"}]"
+    },
+    {
+      "invalid_output": "[{\"field\":\"status\":\"found\"},{\"value\":\"Цвет: графитовый\"},{\"evidence\":\"Графитовый цвет\"}]"
+    },
+    {
+      "invalid_output": "[{\"field\":\"status\",\"value\":\"available\"},{\"field\":\"evidence\",\"value\":\"1 GB module sold separately.\"},{\"field\":\"status\",\"value\":\"missing\"},{\"field\":\"evidence\",\"value\":\"The two conflicting options are not provided in the given information.\"}]\""
+    },
+    {
+      "invalid_output": "[{\"field\":\"status\",\"value\":\"ok\"},{\"field\":\"evidence\",\"value\":\"4800 мАч.\"},{\"field\":\"status\",\"value\":\"null\"},{\"field\":\"evidence\",\"value\":\"null\"},{\"field\":\"status\",\"value\":\"null\"},{\"field\":\"evidence\",\"value\":\"null\"}]"
+    }
+  ]
+}
