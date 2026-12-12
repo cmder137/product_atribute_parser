@@ -1,11 +1,14 @@
 """Evaluate a requested attribute using the same task definition for rules and models."""
 import argparse
+import json
+from hashlib import sha256
+from tempfile import NamedTemporaryFile
 import time
 from collections import Counter
 from pathlib import Path
 
 from agents import process_card
-from training.corpus import DATA, read_lines, write_json
+from training.corpus import DATA, SYSTEM, read_lines, write_json
 
 
 def rules(row):
@@ -69,6 +72,31 @@ def score(rows, predictions):
             "value_recall": ratio(counts["matched_values"], counts["expected_found"]),
             "value_f1": ratio(2 * counts["matched_values"], counts["predicted_found"] + counts["expected_found"]),
             "strict_answer_accuracy": ratio(counts["strict_answer_ok"], len(rows)), "errors": errors}
+
+
+def baseline(rows, output, profile, evaluate_one):
+    # Each completed observation survives interruption. A changed profile or input has its own cache key.
+    partial = output / "partial"
+    partial.mkdir(exist_ok=True)
+    observations = []
+    for i, row in enumerate(rows, 1):
+        signature = json.dumps([profile, SYSTEM, row], sort_keys=True, ensure_ascii=False).encode()
+        path = partial / (sha256(signature).hexdigest() + ".json")
+        if path.exists():
+            observation = json.loads(path.read_text(encoding="utf8"))
+        else:
+            observation = evaluate_one(row)
+            with NamedTemporaryFile(mode="w", encoding="utf8", dir=partial, delete=False) as temp:
+                json.dump(observation, temp, ensure_ascii=False)
+            Path(temp.name).replace(path)
+        observations.append(observation)
+        print(f"Validation {i}/{len(rows)}", flush=True)
+    predictions = [o["predictions"][0] for o in observations]
+    write_json(output / "report.json", {
+        **profile, "validation_examples": len(rows), "examples": [[r["sku"], r["input"]["attribute"]] for r in rows],
+        "seconds": round(sum(o["seconds"] for o in observations), 2),
+        "validation_loss": sum(o["validation_loss"] for o in observations) / len(rows),
+        **score(rows, predictions), "predictions": predictions})
 
 
 if __name__ == "__main__":

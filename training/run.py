@@ -15,7 +15,7 @@ from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_t
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, set_seed
 
 from training.corpus import DATA, SYSTEM, read_lines, write_json
-from training.evaluate import rules, score
+from training.evaluate import baseline, rules, score
 
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
@@ -45,28 +45,26 @@ def loss_for(model, tokenizer, row):
 
 
 @torch.inference_mode()
-def measure(model, tokenizer, rows, generate=True):
+def measure(model, tokenizer, rows):
     started = time.monotonic()
     model.eval()
     losses, predictions = [], []
     for row in rows:
         losses.append(loss_for(model, tokenizer, row).item())
-        if generate:
-            prefix = torch.tensor([prompt_tokens(tokenizer, row)], device=model.device)
-            tokens = model.generate(prefix, attention_mask=torch.ones_like(prefix), do_sample=False,
-                                    max_new_tokens=120, pad_token_id=tokenizer.eos_token_id)
-            text = tokenizer.decode(tokens[0, prefix.size(1):], skip_special_tokens=True)
-            try:
-                obj = json.loads(text)
-                if not isinstance(obj, dict):
-                    raise ValueError
-            except (ValueError, TypeError):
-                obj = {"invalid_output": text}
-            predictions.append(obj)
+        prefix = torch.tensor([prompt_tokens(tokenizer, row)], device=model.device)
+        tokens = model.generate(prefix, attention_mask=torch.ones_like(prefix), do_sample=False,
+                                max_new_tokens=120, pad_token_id=tokenizer.eos_token_id)
+        text = tokenizer.decode(tokens[0, prefix.size(1):], skip_special_tokens=True)
+        try:
+            obj = json.loads(text)
+            if not isinstance(obj, dict):
+                raise ValueError
+        except (ValueError, TypeError):
+            obj = {"invalid_output": text}
+        predictions.append(obj)
     result = {"validation_loss": sum(losses) / len(losses)}
-    if generate:
-        result.update(score(rows, predictions))
-        result["predictions"] = predictions
+    result.update(score(rows, predictions))
+    result["predictions"] = predictions
     result["seconds"] = round(time.monotonic() - started, 2)
     return result
 
@@ -95,7 +93,8 @@ def smoke_examples(rows, size, seed):
 def run(args):
     start = time.monotonic()
     smoke = args.mode == "smoke"
-    if args.output.exists() and any(args.output.iterdir()):
+    existing = {p.name for p in args.output.iterdir()} if args.output.exists() else set()
+    if existing and not (args.mode == "baseline" and existing == {"partial"}):
         raise ValueError(f"Choose an empty output directory: {args.output}")
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable. Check the NVIDIA driver and CUDA-enabled PyTorch.")
@@ -125,13 +124,16 @@ def run(args):
     else:
         random.Random(args.seed).shuffle(train)
     print(f"Base evaluation: {len(val)} examples", flush=True)
-    before = measure(base, tokenizer, val)
     if args.mode == "baseline":
-        write_json(args.output / "report.json", {
-            "model": MODEL, "revision": REVISION, "device": args.device, "dtype": str(dtype),
-            "seed": args.seed, "validation_examples": len(val),
-            "examples": [[r["sku"], r["input"]["attribute"]] for r in val], **before})
+        baseline(val, args.output, {
+            "model": MODEL, "revision": REVISION, "device": str(base.device), "dtype": str(dtype),
+            "nf4": args.nf4, "seed": args.seed, "threads": args.threads, "max_new_tokens": 120,
+            "versions": {pkg: version(pkg) for pkg in ("torch", "transformers", "accelerate")},
+            "tokenizer_sha256": sha256(tokenizer.backend_tokenizer.to_str().encode()).hexdigest(),
+            "chat_template_sha256": sha256(tokenizer.chat_template.encode()).hexdigest()},
+            lambda row: measure(base, tokenizer, [row]))
         return
+    before = measure(base, tokenizer, val)
     if args.nf4:
         base = prepare_model_for_kbit_training(base)
     config = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.0, target_modules=["q_proj", "v_proj"],

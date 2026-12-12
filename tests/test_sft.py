@@ -1,10 +1,28 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock
 
 from training.corpus import DATA, SPLITS, read_lines, validate
-from training.evaluate import score
+from training.evaluate import baseline, score
 
 
 class CorpusTests(unittest.TestCase):
+    def test_baseline_recovers_completed_examples_after_interruption(self):
+        rows = read_lines(DATA / "sft/validation.jsonl")[:2]
+        answers = [{"predictions": [r["target"]], "validation_loss": 1.2, "seconds": 3.0} for r in rows]
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            with self.assertRaises(InterruptedError):
+                baseline(rows, output, {}, Mock(side_effect=[answers[0], InterruptedError()]))
+            remaining = Mock(return_value=answers[1])
+            baseline(rows, output, {}, remaining)
+            remaining.assert_called_once_with(rows[1])
+            report = json.loads((output / "report.json").read_text(encoding="utf8"))
+            self.assertEqual(report["strict_answer_accuracy"], 1)
+            self.assertEqual(report["seconds"], 6)
+
     def test_evidence_and_split_isolation(self):
         owners = {}
         for split in SPLITS:
