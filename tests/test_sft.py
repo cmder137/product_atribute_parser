@@ -41,3 +41,9 @@ class CorpusTests(unittest.TestCase):
             result = score([row], [pred])
             self.assertEqual(result["unsupported_found_rate"], 1)
             self.assertEqual(result["strict_answer_accuracy"], 0)
+
+    def test_missing_answer_requires_explicit_null(self):
+        row = next(r for r in read_lines(DATA / "sft/validation.jsonl") if r["target"]["status"] == "missing")
+        result = score([row], [{"status": "missing", "evidence": []}])
+        self.assertEqual(result["status_accuracy"], 1)
+        self.assertEqual(result["strict_answer_accuracy"], 0)

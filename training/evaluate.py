@@ -57,7 +57,7 @@ def score(rows, predictions):
             e["quote"] in row["input"][e["field"]] for e in evidence))
         spans_match = isinstance(evidence, list) and len(evidence) == len(gold["evidence"]) and all(
             e in evidence for e in gold["evidence"])
-        exact = correct_status and pred.get("value") == gold["value"] and spans_match
+        exact = bool(valid) and correct_status and pred.get("value") == gold["value"] and spans_match
         counts["strict_answer_ok"] += exact
         if not exact:
             errors.append({"sku": row["sku"], "attribute": row["input"]["attribute"],
