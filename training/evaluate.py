@@ -25,11 +25,15 @@ def rules(row):
 
 def score(rows, predictions):
     counts = Counter()
+    statuses = ("found", "missing", "conflict")
+    confusion = {status: Counter() for status in statuses}
     errors = []
     for row, pred in zip(rows, predictions, strict=True):
         gold = row["target"]
         counts["total"] += 1
         correct_status = pred.get("status") == gold["status"]
+        predicted = pred.get("status")
+        confusion[gold["status"]][predicted if predicted in statuses else "invalid"] += 1
         counts["status_ok"] += correct_status
         found = pred.get("status") == "found"
         expected = gold["status"] == "found"
@@ -64,7 +68,17 @@ def score(rows, predictions):
                            "expected": gold, "prediction": pred})
     def ratio(a, b):
         return round(a / b, 4) if b else None
+    per_status = {}
+    for status in statuses:
+        tp = confusion[status][status]
+        actual = sum(confusion[status].values())
+        predicted = sum(c[status] for c in confusion.values())
+        per_status[status] = {"support": actual, "precision": ratio(tp, predicted),
+                              "recall": ratio(tp, actual), "f1": ratio(2 * tp, actual + predicted)}
+    f1s = [v["f1"] or 0.0 for v in per_status.values()]
     return {"counts": dict(counts), "status_accuracy": ratio(counts["status_ok"], len(rows)),
+            "per_status": per_status, "status_macro_f1": round(sum(f1s) / len(f1s), 4),
+            "status_confusion": {status: dict(c) for status, c in confusion.items()},
             "schema_valid_rate": ratio(counts["valid_schema"], len(rows)),
             "json_object_rate": ratio(counts["json_objects"], len(rows)),
             "unsupported_found_rate": ratio(counts["unsupported_found"], counts["predicted_found"]),
@@ -72,6 +86,21 @@ def score(rows, predictions):
             "value_recall": ratio(counts["matched_values"], counts["expected_found"]),
             "value_f1": ratio(2 * counts["matched_values"], counts["predicted_found"] + counts["expected_found"]),
             "strict_answer_accuracy": ratio(counts["strict_answer_ok"], len(rows)), "errors": errors}
+
+
+def detailed_score(rows, predictions):
+    result = score(rows, predictions)
+    result["by_origin"] = {}
+    for origin in sorted({r["origin"] for r in rows}):
+        subset = [(r, p) for r, p in zip(rows, predictions, strict=True) if r["origin"] == origin]
+        metrics = score([r for r, _ in subset], [p for _, p in subset])
+        metrics.pop("errors")
+        result["by_origin"][origin] = metrics
+    return result
+
+
+def evaluation_rows(split):
+    return [r for r in read_lines(DATA / f"sft/{split}.jsonl") if r["origin"] != "weak_title"]
 
 
 def baseline(rows, output, profile, evaluate_one):
@@ -92,19 +121,23 @@ def baseline(rows, output, profile, evaluate_one):
         observations.append(observation)
         print(f"Validation {i}/{len(rows)}", flush=True)
     predictions = [o["predictions"][0] for o in observations]
-    write_json(output / "report.json", {
+    result = {
         **profile, "validation_examples": len(rows), "examples": [[r["sku"], r["input"]["attribute"]] for r in rows],
         "seconds": round(sum(o["seconds"] for o in observations), 2),
         "validation_loss": sum(o["validation_loss"] for o in observations) / len(rows),
-        **score(rows, predictions), "predictions": predictions})
+        **detailed_score(rows, predictions), "predictions": predictions}
+    write_json(output / "report.json", result)
+    return result
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--output", type=Path, default=Path("training/results/rules-validation.json"))
+    ap.add_argument("--split", choices=["validation", "test"], default="validation")
+    ap.add_argument("--output", type=Path)
     args = ap.parse_args()
-    validation = [r for r in read_lines(DATA / "sft/validation.jsonl") if r["origin"] != "weak_title"]
+    validation = evaluation_rows(args.split)
     start = time.monotonic()
-    result = score(validation, map(rules, validation))
+    result = detailed_score(validation, list(map(rules, validation)))
+    result["split"] = args.split
     result["seconds"] = round(time.monotonic() - start, 3)
-    write_json(args.output, result)
+    write_json(args.output or Path(f"local/rules-{args.split}.json"), result)

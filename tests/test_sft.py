@@ -6,6 +6,7 @@ from unittest.mock import Mock
 
 from training.corpus import DATA, SPLITS, read_lines, validate
 from training.evaluate import baseline, score
+from training.scenarios import generate
 
 
 class CorpusTests(unittest.TestCase):
@@ -33,6 +34,25 @@ class CorpusTests(unittest.TestCase):
                 for key in (("brand", row["group"]), ("sku", row["sku"]),
                             ("title", row["input"]["title"].strip().casefold())):
                     self.assertEqual(owners.setdefault(key, split), split)
+
+    def test_synthetic_cases_are_reproducible_and_train_only(self):
+        generated = generate()
+        rows = [r for r in read_lines(DATA / "sft/train.jsonl") if r["origin"] == "synthetic_train"]
+        self.assertEqual(len(generated), len(rows))
+        for source, saved in zip(generated, rows, strict=True):
+            source["group"] = source.pop("brand").casefold()
+            self.assertEqual(source, saved)
+        signatures = {json.dumps(r["input"], sort_keys=True) for r in rows}
+        self.assertEqual(len(signatures), len(rows))
+        for split in ("validation", "test"):
+            held_out = read_lines(DATA / f"sft/{split}.jsonl")
+            self.assertFalse(any(r["origin"] == "synthetic_train" for r in held_out))
+            self.assertFalse(signatures.intersection(json.dumps(r["input"], sort_keys=True) for r in held_out))
+            for status in ("found", "missing", "conflict"):
+                self.assertGreaterEqual(sum(r["origin"] == "authored_challenge" and
+                                            r["target"]["status"] == status for r in held_out), 8)
+        for status in ("missing", "conflict"):
+            self.assertGreaterEqual(sum(r["target"]["status"] == status for r in rows), 500)
 
     def test_unsupported_and_malformed_evidence(self):
         row = next(r for r in read_lines(DATA / "sft/validation.jsonl") if r["target"]["status"] == "found")

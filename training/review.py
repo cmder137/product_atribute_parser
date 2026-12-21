@@ -8,8 +8,9 @@ from training.corpus import DATA, read_lines, validate
 from training.evaluate import score
 
 
-def sample():
-    pool = [r for r in read_lines(DATA / "sft/validation.jsonl") if r["origin"] != "weak_title"]
+def sample(challenge=False):
+    origins = {"authored_challenge"} if challenge else {"source_excerpt", "authored_scenario"}
+    pool = [r for r in read_lines(DATA / "sft/validation.jsonl") if r["origin"] in origins]
     rng = Random(42)
     rng.shuffle(pool)
     return [r for status, n in (("found", 6), ("missing", 2), ("conflict", 2))
@@ -20,8 +21,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["export", "compare"])
     parser.add_argument("path", type=Path)
+    parser.add_argument("--challenge", action="store_true", help="Review the new independently written scenarios")
     args = parser.parse_args()
-    rows = sample()
+    rows = sample(args.challenge)
     if args.action == "export":
         args.path.parent.mkdir(parents=True, exist_ok=True)
         with args.path.open("x", encoding="utf8") as f:

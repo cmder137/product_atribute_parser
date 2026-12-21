@@ -4,12 +4,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import json
 import pickle
+from tempfile import NamedTemporaryFile
 
 import pyarrow.parquet as pq
 
 from agents import CATEGORY
 from attrx.textclean import clean
 from tools.prepare_training import key
+from training.scenarios import generate
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -18,9 +20,13 @@ SYSTEM = (
     'Извлеки запрошенный атрибут основного устройства. Верни только JSON с ключами '
     'status, value, evidence. Для found укажи нормализованное значение и дословную цитату '
     'в формате [{"field":"title","quote":"..."}]. Поля источника: title, description, seller_attributes. '
-    'Для missing верни null и []. Для conflict верни null и две противоречащие цитаты. '
-    'Не используй знания о модели, цвет аксессуара или характеристики дополнительных устройств. '
-    'Память указывай в ГБ или ТБ, батарею в мАч, диагональ в дюймах с символом ".'
+    'Для missing верни value:null и evidence:[] при отсутствии значения, включая невыбранные варианты. '
+    'Для conflict верни value:null и две разные дословные цитаты, если два утверждения о том же '
+    'устройстве явно расходятся. Одинаковые значения в разных единицах или написаниях совместимы. '
+    'Учитывай отрицания, аксессуары, другие версии, максимальную поддерживаемую и виртуальную память. '
+    'Используй установленную физическую память и полную ёмкость накопителя. '
+    'Память указывай в ГБ или ТБ, батарею в мАч, диагональ в дюймах с символом ". '
+    'Не используй знания о модели. Верни один JSON-объект без Markdown.'
 )
 
 
@@ -38,7 +44,10 @@ def read_lines(path):
 
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    with NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf8", delete=False) as temp:
+        json.dump(data, temp, ensure_ascii=False, indent=2)
+        temp.write("\n")
+    Path(temp.name).replace(path)
 
 
 def validate(row):
@@ -50,6 +59,8 @@ def validate(row):
     if not valid or any(e["field"] not in {"title", "description", "seller_attributes"}
                         or not e["quote"] or e["quote"] not in inp[e["field"]] for e in evidence):
         raise ValueError(f"Invalid label or quotation: {row['sku']} / {inp['attribute']}")
+    if len({(e["field"], e["quote"]) for e in evidence}) != len(evidence):
+        raise ValueError(f"Duplicate quotation: {row['sku']}")
 
 
 class PlainData(pickle.Unpickler):
@@ -69,6 +80,7 @@ def build(raw, output):
     for sku, card in cards.items():
         by_title[key(card["title"])].append(sku)
     rows = read_lines(DATA / "labels/electronics.jsonl")
+    additional = read_lines(DATA / "labels/challenge.jsonl") + generate()
     curated = set()
     for row in rows:
         sku, inp = row["sku"], row["input"]
@@ -97,9 +109,15 @@ def build(raw, output):
                                        "seller_attributes": "", "attribute": attribute},
                              "target": {"status": "found", "value": fact["value"],
                                         "evidence": [{"field": "title", "quote": fact["evidence"]}]}})
+    for row in additional:
+        row["group"] = row.pop("brand").casefold()
+        if row["origin"] == "synthetic_train" and split_for(row["group"]) != "train":
+            raise ValueError("Synthetic training template leaked into evaluation")
+        rows.append(row)
     counts = {}
     output.mkdir(parents=True, exist_ok=True)
     owners = {}
+    inputs = set()
     for split in SPLITS:
         part = [r for r in rows if split_for(r["group"]) == split]
         for row in part:
@@ -107,12 +125,17 @@ def build(raw, output):
             title = key(row["input"]["title"])
             if owners.setdefault(title, split) != split:
                 raise ValueError("Title leakage between splits")
+            signature = json.dumps(row["input"], sort_keys=True, ensure_ascii=False)
+            if signature in inputs:
+                raise ValueError(f"Duplicate input: {row['sku']}")
+            inputs.add(signature)
         with (output / f"{split}.jsonl").open("w", encoding="utf8", newline="\n") as stream:
             for row in part:
                 stream.write(json.dumps(row, ensure_ascii=False) + "\n")
         counts[split] = {"source_cards": sum(split_for(v) == split for v in vendors.values()),
                          "examples": len(part), "origin": dict(Counter(r["origin"] for r in part)),
                          "status": dict(Counter(r["target"]["status"] for r in part)),
+                         "scenarios": dict(Counter(r["scenario"] for r in part if "scenario" in r)),
                          "groups": sorted({r["group"] for r in part})}
     audit = {"source_cards": len(cards), "unique_normalized_titles": len(by_title),
              "empty_titles": sum(not clean(c["title"]) for c in descriptions),

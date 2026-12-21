@@ -10,16 +10,41 @@
   "splits": {
     "train": {
       "source_cards": 708,
-      "examples": 2195,
+      "examples": 3935,
       "origin": {
         "source_excerpt": 56,
         "authored_scenario": 8,
-        "weak_title": 2131
+        "weak_title": 2131,
+        "authored_challenge": 12,
+        "synthetic_train": 1728
       },
       "status": {
-        "found": 2182,
-        "missing": 11,
-        "conflict": 2
+        "found": 2762,
+        "missing": 591,
+        "conflict": 582
+      },
+      "scenarios": {
+        "brand_of_device": 2,
+        "accessory_brand": 2,
+        "brand_conflict": 2,
+        "physical_vs_virtual": 1,
+        "total_vs_module": 1,
+        "unlabeled_number": 1,
+        "unknown_installed_storage": 1,
+        "screen_conflict": 1,
+        "battery_conflict": 1,
+        "accessory_or_other_attribute": 144,
+        "equivalent_notations": 144,
+        "negated_other_value": 144,
+        "seller_only": 144,
+        "unfilled_field": 144,
+        "other_object_only": 144,
+        "unselected_variants": 144,
+        "unlabeled_or_unavailable": 144,
+        "title_description_conflict": 144,
+        "description_seller_conflict": 144,
+        "title_seller_conflict": 144,
+        "within_description_conflict": 144
       },
       "groups": [
         "acer",
@@ -55,16 +80,41 @@
     },
     "validation": {
       "source_cards": 145,
-      "examples": 511,
+      "examples": 535,
       "origin": {
         "source_excerpt": 24,
         "authored_scenario": 6,
-        "weak_title": 481
+        "weak_title": 481,
+        "authored_challenge": 24
       },
       "status": {
-        "found": 504,
-        "missing": 5,
-        "conflict": 2
+        "found": 512,
+        "missing": 13,
+        "conflict": 10
+      },
+      "scenarios": {
+        "physical_vs_virtual": 1,
+        "total_vs_free": 2,
+        "external_display": 1,
+        "color_of_device": 1,
+        "comparison": 1,
+        "unit_notation": 1,
+        "accessory_model": 1,
+        "capacity_limit": 1,
+        "other_dimensions": 1,
+        "power_not_capacity": 1,
+        "accessory_color": 1,
+        "unselected_variants": 2,
+        "expansion_not_installed": 1,
+        "unknown_model": 1,
+        "color_conflict": 1,
+        "storage_conflict": 1,
+        "physical_ram_conflict": 1,
+        "battery_conflict": 1,
+        "screen_conflict": 1,
+        "cpu_conflict": 1,
+        "brand_conflict": 1,
+        "model_conflict": 1
       },
       "groups": [
         "huawei",
@@ -74,16 +124,41 @@
     },
     "test": {
       "source_cards": 147,
-      "examples": 538,
+      "examples": 562,
       "origin": {
         "source_excerpt": 24,
         "authored_scenario": 6,
-        "weak_title": 508
+        "weak_title": 508,
+        "authored_challenge": 24
       },
       "status": {
-        "found": 530,
-        "missing": 6,
-        "conflict": 2
+        "found": 538,
+        "missing": 14,
+        "conflict": 10
+      },
+      "scenarios": {
+        "physical_vs_virtual": 1,
+        "total_vs_module": 1,
+        "cloud_storage": 1,
+        "external_display": 1,
+        "unit_notation": 1,
+        "accessory_color": 2,
+        "previous_generation": 1,
+        "accessory_brand": 2,
+        "separate_component": 1,
+        "cycles_not_capacity": 1,
+        "sku_not_model": 1,
+        "resolution_not_diagonal": 1,
+        "unselected_variants": 1,
+        "accessory_dimensions": 1,
+        "storage_conflict": 1,
+        "ram_conflict": 1,
+        "color_conflict": 1,
+        "screen_conflict": 1,
+        "battery_conflict": 1,
+        "cpu_conflict": 1,
+        "brand_conflict": 1,
+        "model_conflict": 1
       },
       "groups": [
         "honor",
