@@ -7,12 +7,14 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from assistant_agent import answer
+from agents import process_card
+from assistant_agent import answer, explain
 from catalog import connect, import_cards, pending, report, review, summary
-from model_client import ChatModel
+from model_client import ChatModel, ModelError
 
 ROOT = Path(__file__).resolve().parent
-PAGES = {"Обзор": "dashboard", "Очередь проверки": "inbox", "Помощник": "forum", "Импорт": "file_upload"}
+PAGES = {"Обзор": "dashboard", "Очередь проверки": "inbox", "Помощник": "forum",
+         "Импорт": "file_upload", "Настройки LLM": "settings"}
 REASONS = {
     "not_found": "Значение не найдено", "conflict": "Расхождение источников",
     "low_confidence": "Недостаточно уверенности", "low_information_card": "Мало данных о товаре",
@@ -50,8 +52,8 @@ def import_page(db, model):
     st.title("Импорт каталога")
     st.write("Выберите CSV в UTF-8 или Parquet с колонками sku_id и title.")
     upload = st.file_uploader("Файл поставщика", type=["csv", "parquet"])
-    use_model = st.checkbox("Подключить модель для уточнений", disabled=not model.available,
-                            help="При включении текст карточек передаётся на настроенный сервер модели.")
+    use_model = st.checkbox("ИИ-уточнение и проверка карточек", disabled=not model.available,
+                            help="До двух запросов к модели на карточку. Текст передаётся на настроенный сервер.")
     uploaded = st.button("Обработать файл", type="primary", disabled=upload is None)
     demo = st.button("Открыть демопример")
     if uploaded or demo:
@@ -110,7 +112,7 @@ def overview(frame, wait, stats):
                        "catalog-results.csv", "text/csv", icon=":material/download:")
 
 
-def queue_page(db, batch, wait):
+def queue_page(db, batch, wait, model):
     st.title("Очередь проверки")
     if wait.empty:
         st.success("Все атрибуты в выбранной загрузке и у выбранных поставщиков проверены.")
@@ -140,6 +142,22 @@ def queue_page(db, batch, wait):
     with st.expander("Исходные данные и действия агентов"):
         st.json(json.loads(card["source"]))
         st.write(json.loads(card["trace"]))
+    if st.button("Проверить с ИИ", disabled=not model.available,
+                 help="Повторно проверить карточку. Решение записывает менеджер."):
+        with st.spinner("Агенты проверяют карточку…"):
+            rows, trace = process_card(json.loads(card["source"]), model)
+            result = next((r for r in rows if r["attribute"] == item.attribute), None)
+            st.session_state["ai_review"] = (batch, selected, result, trace)
+    cached = st.session_state.get("ai_review")
+    if cached and cached[:2] == (batch, selected):
+        _, _, result, trace = cached
+        with st.container(border=True):
+            st.subheader("Повторная проверка")
+            if result:
+                st.write(result["normalized_value"] or "Значение не найдено",
+                         REASONS.get(result["reason"], result["reason"]))
+                st.text(result["source_span"] or "Цитата отсутствует.")
+            st.write(trace)
     with st.form(f"review_{selected}"):
         value = st.text_input("Значение для каталога", item.proposed or "")
         actions = ["corrected"] + (["confirmed"] if item.proposed else []) + ["skipped"]
@@ -160,20 +178,65 @@ def helper_page(frame, model):
     st.caption("Отчёты по выбранной загрузке и поставщикам")
     with st.form("ask"):
         question = st.text_input("Вопрос о каталоге", placeholder="Какие характеристики чаще требуют проверки?")
-        use_model = st.checkbox("Выбрать отчёт с помощью модели", disabled=not model.available)
+        use_model = st.checkbox("Ответ с помощью LLM", disabled=not model.available)
         if st.form_submit_button("Получить ответ", type="primary") and question.strip():
-            mode, title, result = answer(question, frame, model if use_model else None)
+            active = model if use_model else None
+            mode, title, result = answer(question, frame, active)
             st.subheader(title)
             st.caption(mode)
+            if active:
+                try:
+                    explanation = explain(question, title, result, active)
+                    st.markdown("**Комментарий ИИ**")
+                    st.write(explanation)
+                except ModelError as exc:
+                    st.warning(str(exc))
             if isinstance(result, dict):
                 result = pd.DataFrame(result.items(), columns=["Показатель", "Значение"])
             display_table(result)
 
 
+def settings_page(model):
+    st.title("Настройки LLM")
+    st.caption("Yandex AI Studio или сервер с поддержкой Chat Completions. Настройки действуют в текущем сеансе.")
+    with st.form("llm_settings_form"):
+        endpoint = st.text_input("Базовый URL API", value=model.endpoint or "https://ai.api.cloud.yandex.net/v1")
+        name = st.text_input("URI или имя модели", value=model.name, placeholder="gpt://идентификатор-каталога/модель")
+        project = st.text_input("Идентификатор каталога (Yandex)", value=model.project)
+        auth = st.selectbox("Тип авторизации", ["Api-Key", "Bearer"],
+                            index=1 if model.endpoint and model.auth == "Bearer" else 0)
+        key = st.text_input("API-ключ или IAM-токен", value=model.key, type="password")
+        save = st.form_submit_button("Сохранить настройки", type="primary")
+        test = st.form_submit_button("Сохранить и проверить связь")
+    st.caption("Для подписки Yandex укажите https://apps.ai.api.cloud.yandex.net/v1 и Bearer с IAM-токеном пользователя. "
+               "Адрес ai.api.cloud.yandex.net тарифицируется по потреблению.")
+    if save or test:
+        settings = {"endpoint": endpoint, "name": name, "key": key, "auth": auth, "project": project}
+        configured = ChatModel(**settings)
+        if not configured.available:
+            st.error("Проверьте URL, имя модели и обязательные данные авторизации.")
+            return
+        st.session_state["llm_settings"] = settings
+        if test:
+            try:
+                reply = configured.ask('Верни {"ok":true}.', {"test": True})
+                if reply.get("ok") is not True:
+                    raise ModelError("Модель вернула неожиданный тестовый ответ.")
+                st.session_state["llm_notice"] = (True, "Связь подтверждена, модель ответила.")
+            except ModelError as exc:
+                st.session_state["llm_notice"] = (False, str(exc))
+        else:
+            st.session_state["llm_notice"] = (True, "Настройки сохранены для текущего сеанса.")
+        st.rerun()
+    notice = st.session_state.get("llm_notice")
+    if notice:
+        (st.success if notice[0] else st.error)(notice[1])
+
+
 def main():
     st.set_page_config(page_title="Каталог техники", layout="wide", page_icon=":material/inventory_2:")
     st.markdown(f"<style>{(ROOT / 'catalog_ui.css').read_text(encoding='utf8')}</style>", unsafe_allow_html=True)
-    model = ChatModel()
+    model = ChatModel(**st.session_state.get("llm_settings", {}))
     with closing(connect(ROOT / "local/catalog.sqlite3")) as db:
         batches = db.execute("SELECT id,name,created FROM imports ORDER BY id DESC").fetchall()
         page = st.session_state.setdefault("page", "Обзор" if batches else "Импорт")
@@ -182,8 +245,9 @@ def main():
                         'Каталог техники</div>', unsafe_allow_html=True)
             for label, icon in PAGES.items():
                 st.button(label, icon=f":material/{icon}:", type="primary" if page == label else "tertiary",
-                          on_click=go, args=(label,), disabled=not batches and label != "Импорт",
+                          on_click=go, args=(label,), disabled=not batches and label not in {"Импорт", "Настройки LLM"},
                           use_container_width=True)
+            st.caption("LLM настроена" if model.available else "LLM не настроена")
             if batches:
                 st.divider()
                 labels = {r["id"]: f'{r["name"]} · {r["created"]} UTC' for r in batches}
@@ -195,6 +259,9 @@ def main():
                                            key=f"suppliers_{batch}")
                 if suppliers:
                     frame = frame[frame.supplier.isin(suppliers)]
+        if page == "Настройки LLM":
+            settings_page(model)
+            return
         if page == "Импорт" or not batches:
             import_page(db, model)
             return
@@ -203,7 +270,7 @@ def main():
         if page == "Обзор":
             overview(frame, pending(frame), summary(frame))
         elif page == "Очередь проверки":
-            queue_page(db, batch, pending(frame))
+            queue_page(db, batch, pending(frame), model)
         else:
             helper_page(frame, model)
 

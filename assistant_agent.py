@@ -38,3 +38,23 @@ def answer(question, frame, model=None):
     return mode, {"suppliers": "Нагрузка по поставщикам", "attributes": "Атрибуты в очереди",
                   "reasons": "Причины текущей очереди"}[tool], counts
 
+
+def explain(question, title, result, model):
+    """Explain a calculated report without giving the model access to the database."""
+    if isinstance(result, dict):
+        data = result
+        truncated = False
+    else:
+        data = result.head(20).fillna("").to_dict("records")
+        truncated = len(result) > 20
+    response = model.ask(
+        'Ты помощник менеджера интернет-магазина. Ответь по-русски на вопрос по рассчитанному отчёту. '
+        'Используй только переданные данные, не придумывай числа, причины или характеристики. '
+        'Если данных недостаточно, сообщи об этом. Если отчёт обрезан, учитывай ограничение. '
+        'Дай краткое объяснение и при необходимости конкретное следующее действие. Верни {"answer":"текст"}.',
+        {"question": question, "report": title, "rows": data, "truncated": truncated})
+    text = response.get("answer")
+    if not isinstance(text, str) or not text.strip():
+        raise ModelError("Помощник вернул ответ в неверном формате.")
+    return text[:2000]
+

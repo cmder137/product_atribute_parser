@@ -62,19 +62,39 @@ class QualityAgent:
         return row
 
     def check_meaning(self, rows, sources, model):
-        proposed = {r["attribute"]: {"value": r["normalized_value"], "evidence": r["source_span"]}
-                    for r in rows if r["reason"] == "llm_proposal"}
+        proposed = {r["attribute"]: {"value": r["normalized_value"], "field": r["source_field"],
+                                     "evidence": r["source_span"], "status": r["status"]}
+                    for r in rows if r["normalized_value"] and r["source_span"]
+                    and r["reason"] not in {"conflict", "accessory_context", "unconfirmed_source"}}
         if not proposed:
-            return rows
+            return rows, []
         verdict = model.ask(
-            'Ты проверяешь принадлежность значения основному устройству, единицы и отрицания. '
-            'Перечисли только полностью подтверждённые поля: {"supported":["название поля"]}.',
+            'Ты агент проверки. Проверь каждое предложение по всем исходным полям: принадлежность основному '
+            'устройству, цитату, единицы, отрицания, сравнения с другими моделями, виртуальную память, '
+            'аксессуары и противоречия. Не используй внешние знания. Верни '
+            '{"supported":["название поля"],"doubt":[{"attribute":"название поля","reason":"краткое объяснение"}]}. '
+            'Отнеси каждый предложенный атрибут ровно к одному списку. Используй только переданные атрибуты.',
             {"sources": sources, "proposals": proposed})
-        supported = verdict.get("supported", [])
-        if not isinstance(supported, list):
-            supported = []
-        return [{**r, "reason": "llm_supported" if r["attribute"] in supported else "semantic_doubt"}
-                if r["attribute"] in proposed else r for r in rows]
+        supported, doubt = verdict.get("supported"), verdict.get("doubt")
+        if not isinstance(supported, list) or not isinstance(doubt, list):
+            raise ModelError("Неверный формат ответа агента проверки.")
+        confirmed = {a for a in supported if isinstance(a, str) and a in proposed}
+        concerns = {item["attribute"]: item["reason"][:300] for item in doubt if isinstance(item, dict)
+                    and isinstance(item.get("attribute"), str) and item["attribute"] in proposed
+                    and isinstance(item.get("reason"), str) and item["reason"].strip()}
+        if confirmed & concerns.keys() or confirmed | concerns.keys() != proposed.keys():
+            raise ModelError("Агент проверки не дал однозначный ответ по всем предложениям.")
+        revised = []
+        for row in rows:
+            attr = row["attribute"]
+            if attr in concerns:
+                row = {**row, "status": "manual", "reason": "semantic_doubt"}
+            elif attr in confirmed and row["reason"] == "llm_proposal":
+                row = {**row, "reason": "llm_supported"}
+            revised.append(row)
+        notes = [f"ИИ: {attr} — {reason}" for attr, reason in concerns.items()]
+        notes.append(f"ИИ-проверка: подтверждено {len(confirmed)}, сомнений {len(concerns)}.")
+        return revised, notes
 
     def assess_reply(self, row, item, sources):
         # A model may locate evidence; a manager decides previously ambiguous fields.
@@ -120,17 +140,19 @@ def process_card(card, model=None):
 
     if pending:
         trace.append("Контролёр запросил уточнение: " + ", ".join(pending))
-        if model and model.available:
-            try:
+    if model and model.available:
+        try:
+            if pending:
                 items = parser.clarify(card, pending, model).get("items")
                 if not isinstance(items, list):
                     raise ModelError("Неверный формат списка предложений.")
                 found = {i["attribute"]: i for i in items if isinstance(i, dict)
                          and isinstance(i.get("attribute"), str) and i["attribute"] in pending}
                 rows = [reviewer.assess_reply(r, found.get(r["attribute"]), sources) for r in rows]
-                rows = reviewer.check_meaning(rows, sources, model)
-                trace.append("Повторная проверка цитат после ответа модели")
-            except ModelError as exc:
-                trace.append(str(exc))
+            rows, notes = reviewer.check_meaning(rows, sources, model)
+            trace.extend(notes)
+            trace.append("Повторная проверка цитат и контекста после ответа модели")
+        except ModelError as exc:
+            trace.append(str(exc))
     return rows, trace
 

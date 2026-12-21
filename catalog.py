@@ -59,7 +59,7 @@ def connect(path):
 
 
 def import_cards(db, content, filename, model=None):
-    mode = (model.name, model.endpoint) if model and model.available else "rules"
+    mode = ("semantic-review-v2", model.name, model.endpoint) if model and model.available else "rules"
     digest = hashlib.sha256(content + json.dumps(mode).encode()).hexdigest()
     existing = db.execute("SELECT id FROM imports WHERE fingerprint=?", (digest,)).fetchone()
     if existing:

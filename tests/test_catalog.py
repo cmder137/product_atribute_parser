@@ -15,6 +15,8 @@ class ModelStub:
     def ask(self, instruction, data):
         if "tools" in data:
             return {"tool": "reasons"}
+        if "proposals" in data:
+            return {"supported": list(data["proposals"]), "doubt": []}
         return {"items": [{"attribute": "емкость аккумулятора", "source_field": "title",
                            "raw_value": "7000 мАч", "source_span": "7000 мАч"}]}
 
