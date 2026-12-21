@@ -19,8 +19,21 @@
       "name": "Пробное обучение · RTX 3090",
       "type": "debugpy",
       "request": "launch",
+      "python": "${workspaceFolder}/.venv-training/Scripts/python.exe",
       "module": "training.run",
       "args": ["--mode", "smoke", "--device", "cuda", "--smoke-size", "18", "--output", "local/${input:smokeFolder}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Полное обучение · RTX 3090",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/.venv-training/Scripts/python.exe",
+      "module": "training.run",
+      "args": ["--mode", "train", "--device", "cuda", "--epochs", "3",
+               "--batch-size", "4", "--gradient-accumulation", "4", "--checkpoint-steps", "100",
+               "--resume", "--output", "local/full-3090"],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
     }
