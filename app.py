@@ -10,6 +10,7 @@ import streamlit as st
 from agents import process_card
 from assistant_agent import answer, explain
 from catalog import connect, import_cards, pending, report, review, summary
+from local_extractor import LocalExtractor
 from model_client import ChatModel, ModelError
 
 ROOT = Path(__file__).resolve().parent
@@ -23,6 +24,8 @@ REASONS = {
     "semantic_doubt": "Неоднозначный смысл", "not_in_dictionary": "Нет в справочнике",
     "unparsed_numeric": "Не распознано число", "llm_proposal": "Предложение модели",
     "llm_supported": "Предложение прошло проверку модели", "ok": "Проверено",
+    "local_proposal": "Предложение обученной Qwen", "local_supported": "Предложение Qwen проверено LLM",
+    "local_disagreement": "Расхождение с локальной Qwen",
     "explicit_device_color": "Цвет указан явно",
 }
 DECISIONS = {"confirmed": "Подтверждено", "corrected": "Исправлено", "skipped": "Оставлено пустым"}
@@ -54,6 +57,9 @@ def import_page(db, model):
     upload = st.file_uploader("Файл поставщика", type=["csv", "parquet"])
     use_model = st.checkbox("ИИ-уточнение и проверка карточек", disabled=not model.available,
                             help="До двух запросов к модели на карточку. Текст передаётся на настроенный сервер.")
+    extractor = LocalExtractor()
+    use_local = st.checkbox("Дообученная Qwen для спорных полей", disabled=not extractor.available,
+                            help="Локальное извлечение пропусков. На CPU большой каталог может обрабатываться долго.")
     uploaded = st.button("Обработать файл", type="primary", disabled=upload is None)
     demo = st.button("Открыть демопример")
     if uploaded or demo:
@@ -61,7 +67,9 @@ def import_page(db, model):
             content = upload.getvalue() if uploaded else (ROOT / "examples/electronics.csv").read_bytes()
             name = upload.name if uploaded else "Демо — электроника.csv"
             with st.spinner("Обрабатываем карточки…"):
-                batch = import_cards(db, content, name, model if use_model else None)
+                with extractor:
+                    batch = import_cards(db, content, name, model if use_model else None,
+                                         extractor if use_local else None)
         except (ValueError, UnicodeError, OSError) as exc:
             st.error(f"Не удалось импортировать файл. {exc}")
             return
@@ -142,10 +150,16 @@ def queue_page(db, batch, wait, model):
     with st.expander("Исходные данные и действия агентов"):
         st.json(json.loads(card["source"]))
         st.write(json.loads(card["trace"]))
-    if st.button("Проверить с ИИ", disabled=not model.available,
+    extractor = LocalExtractor()
+    use_local = st.checkbox("Дообученная Qwen", disabled=not extractor.available,
+                            help="Запросить локальное предложение по выбранному атрибуту.")
+    use_cloud = st.checkbox("Проверка через LLM API", value=model.available, disabled=not model.available)
+    if st.button("Проверить с ИИ", disabled=not (use_cloud or use_local),
                  help="Повторно проверить карточку. Решение записывает менеджер."):
         with st.spinner("Агенты проверяют карточку…"):
-            rows, trace = process_card(json.loads(card["source"]), model)
+            with extractor:
+                rows, trace = process_card(json.loads(card["source"]), model if use_cloud else None,
+                                           extractor if use_local else None, requested_attribute=item.attribute)
             result = next((r for r in rows if r["attribute"] == item.attribute), None)
             st.session_state["ai_review"] = (batch, selected, result, trace)
     cached = st.session_state.get("ai_review")

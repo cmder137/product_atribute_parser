@@ -2,14 +2,17 @@
 import re
 
 from attrx.colors import find_colors
+from attrx.config import kind_of
 from attrx.extract import extract_card_full
 from attrx.normalize import norm_value
+from attrx.numeric import NUMERIC_ATTRS, canonicalize_raw, find_numeric
 from attrx.rules import parse_seller_attributes
 from attrx.textclean import clean
 from model_client import ModelError
 
 CATEGORY = {"761": "Смартфоны", "914": "Смартфоны", "987": "Ноутбуки"}
 ACCESSORY = re.compile(r"\b(?:чехл\w*|чехол\w*|сумк\w*|кабел\w*)\b", re.I)
+TRAINED_ATTRIBUTES = {"бренд", "модель", "цвет", "процессор", *NUMERIC_ATTRS}
 
 
 def fields(card):
@@ -91,6 +94,8 @@ class QualityAgent:
                 row = {**row, "status": "manual", "reason": "semantic_doubt"}
             elif attr in confirmed and row["reason"] == "llm_proposal":
                 row = {**row, "reason": "llm_supported"}
+            elif attr in confirmed and row["reason"] == "local_proposal":
+                row = {**row, "reason": "local_supported"}
             revised.append(row)
         notes = [f"ИИ: {attr} — {reason}" for attr, reason in concerns.items()]
         notes.append(f"ИИ-проверка: подтверждено {len(confirmed)}, сомнений {len(concerns)}.")
@@ -113,8 +118,55 @@ class QualityAgent:
                    "confidence": 0.0}
         return self.inspect(revised, sources)
 
+    def assess_local(self, row, prediction, sources, category):
+        """Only traceable local proposals can reach the human review queue."""
+        attr = row["attribute"]
+        if row["status"] == "auto" or row["reason"] == "conflict":
+            return row, None
+        status = prediction.get("status")
+        evidence = prediction.get("evidence")
+        if status == "missing" and prediction.get("value") is None and evidence == []:
+            return row, f"Qwen: {attr} — значение не найдено."
+        if not isinstance(evidence, list) or not evidence or not all(
+                isinstance(e, dict) and isinstance(e.get("field"), str)
+                and isinstance(e.get("quote"), str) and e["quote"].strip()
+                and e["quote"] in sources.get(e["field"], "") for e in evidence):
+            return row, f"Qwen: {attr} — отклонена неподтверждённая цитата."
+        if status == "conflict" and prediction.get("value") is None:
+            if len({(e["field"], e["quote"]) for e in evidence}) >= 2:
+                quotes = " / ".join(e["quote"] for e in evidence[:2])
+                return {**row, "status": "manual", "reason": "local_disagreement"}, f"Qwen: {attr} — возможный конфликт: {quotes}"
+            return row, f"Qwen: {attr} — недостаточно цитат для конфликта."
+        value = prediction.get("value")
+        if status != "found" or not isinstance(value, str) or not value.strip():
+            return row, f"Qwen: {attr} — некорректный ответ."
+        value = norm_value(attr, value)
+        if not value:
+            return row, f"Qwen: {attr} — пустое нормализованное значение."
+        for e in evidence:
+            quote = e["quote"]
+            if attr in NUMERIC_ATTRS:
+                canonical = canonicalize_raw(attr, value)
+                supported = bool(canonical and (canonicalize_raw(attr, quote) == canonical or any(
+                    hit.attribute == attr and hit.value == canonical
+                    for hit in find_numeric(quote, kind_of(category)))))
+            elif attr == "цвет":
+                supported = any(color == value for color, _, _ in find_colors(quote))
+            else:
+                supported = value.casefold() in quote.casefold()
+            if not supported:
+                continue
+            if row["normalized_value"] and row["normalized_value"].casefold() != value.casefold():
+                return {**row, "status": "manual", "reason": "local_disagreement"}, (
+                    f"Qwen: {attr} — предложено {value}; правило: {row['normalized_value']}. Цитата: {quote}")
+            revised = {**row, "normalized_value": value, "raw_value": quote, "source_field": e["field"],
+                       "source_span": quote, "method": "local_qwen", "status": "manual",
+                       "reason": "local_proposal", "confidence": 0.0}
+            return self.inspect(revised, sources), f"Qwen: {attr} — предложено {value}."
+        return row, f"Qwen: {attr} — значение не согласуется с цитатой."
 
-def process_card(card, model=None):
+
+def process_card(card, model=None, extractor=None, requested_attribute=None):
     parser, reviewer = ParsingAgent(), QualityAgent()
     sources = fields(card)
     proposals = parser.propose(card)
@@ -138,6 +190,23 @@ def process_card(card, model=None):
                 if revised["status"] == "auto":
                     del pending["цвет"]
 
+    if extractor and extractor.available:
+        category = card.get("category_name") or CATEGORY.get(str(card.get("category_id")), "")
+        for i, row in enumerate(rows):
+            attr = row["attribute"]
+            if (row["status"] == "auto" or row["reason"] == "conflict" or attr not in TRAINED_ATTRIBUTES
+                    or (attr != requested_attribute if requested_attribute else attr not in pending)):
+                continue
+            try:
+                prediction = extractor.predict(category, sources, attr)
+                rows[i], note = reviewer.assess_local(row, prediction, sources, category)
+                if note:
+                    trace.append(note)
+                if rows[i]["reason"] in {"local_proposal", "local_disagreement"}:
+                    pending.pop(attr, None)
+            except ModelError as exc:
+                trace.append(str(exc))
+                break
     if pending:
         trace.append("Контролёр запросил уточнение: " + ", ".join(pending))
     if model and model.available:

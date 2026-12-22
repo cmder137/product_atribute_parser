@@ -58,8 +58,10 @@ def connect(path):
     return db
 
 
-def import_cards(db, content, filename, model=None):
+def import_cards(db, content, filename, model=None, extractor=None):
     mode = ("semantic-review-v2", model.name, model.endpoint) if model and model.available else "rules"
+    if extractor and extractor.available:
+        mode = (mode, "local-qwen", extractor.fingerprint)
     digest = hashlib.sha256(content + json.dumps(mode).encode()).hexdigest()
     existing = db.execute("SELECT id FROM imports WHERE fingerprint=?", (digest,)).fetchone()
     if existing:
@@ -71,7 +73,7 @@ def import_cards(db, content, filename, model=None):
             return db.execute("SELECT id FROM imports WHERE fingerprint=?", (digest,)).fetchone()[0]
         batch_id = batch.lastrowid
         for card in read_cards(content, filename):
-            rows, trace = process_card(card, model)
+            rows, trace = process_card(card, model, extractor)
             sku = card["sku_id"]
             db.execute("INSERT INTO cards VALUES(?,?,?,?,?,?,?)",
                        (batch_id, sku, card["title"], card.get("supplier") or "Не указан",
