@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cuda:0",
+  "dtype": "torch.bfloat16",
+  "nf4": false,
+  "seed": 42,
+  "threads": 3,
+  "max_new_tokens": 120,
+  "versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.52.4",
+    "accelerate": "1.7.0",
+    "peft": "0.15.2"
+  },
+  "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "system_prompt_sha256": "4a70965d8d8bb48d415b4a4e88e6bc14327dc193c97e477316eb3d58cdd6c615",
+  "data_sha256": {
+    "train": "198065d9f1ce3367af9c9386eff497e66efffe12b8e563d6d822e25298647664",
+    "validation": "693628296e9ff9242c990d9e8f58cd851e6bcc58f5e4005e0a7b66b0fc6ab858"
+  },
+  "train_size": 3935,
+  "train_statuses": {
+    "missing": 591,
+    "found": 2762,
+    "conflict": 582
+  },
+  "validation_size": 54,
+  "epochs": 3,
+  "batch_size": 4,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0002,
+  "checkpoint_steps": 100,
+  "max_length": 1024,
+  "optimizer": {
+    "name": "adamw_torch",
+    "weight_decay": 0.01,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "max_grad_norm": 1.0
+  },
+  "code_sha256": {
+    "full.py": "d79d2e40b1cceb0943a9c76ff9caabe3af50500ca732ed05cce5052e66aa17ee",
+    "run.py": "4b4183df78452855e0a32882680d53ef13440c513e1d24f8bf1186e50b9a57a9"
+  },
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  }
+}

@@ -1,0 +1,1686 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cuda:0",
+  "dtype": "torch.bfloat16",
+  "nf4": false,
+  "seed": 42,
+  "threads": 3,
+  "max_new_tokens": 120,
+  "versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.52.4",
+    "accelerate": "1.7.0",
+    "peft": "0.15.2"
+  },
+  "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "adapter_sha256": "0b722255cfeeca204abe711fadc2e5dbf040b97d8ffa1920c5217e7b2c97b252",
+  "split": "test",
+  "validation_examples": 54,
+  "examples": [
+    [
+      "30095302",
+      "процессор"
+    ],
+    [
+      "400618992",
+      "оперативная память"
+    ],
+    [
+      "400337152",
+      "диагональ экрана"
+    ],
+    [
+      "400558948",
+      "накопитель"
+    ],
+    [
+      "30096556",
+      "цвет"
+    ],
+    [
+      "400409651",
+      "оперативная память"
+    ],
+    [
+      "401034731",
+      "накопитель"
+    ],
+    [
+      "400357943",
+      "цвет"
+    ],
+    [
+      "30065780",
+      "накопитель"
+    ],
+    [
+      "401261945",
+      "оперативная память"
+    ],
+    [
+      "400324377",
+      "цвет"
+    ],
+    [
+      "401057445",
+      "процессор"
+    ],
+    [
+      "400426360",
+      "цвет"
+    ],
+    [
+      "400426370",
+      "встроенная память"
+    ],
+    [
+      "400302183",
+      "оперативная память"
+    ],
+    [
+      "30082310",
+      "цвет"
+    ],
+    [
+      "400503299",
+      "емкость аккумулятора"
+    ],
+    [
+      "30091608",
+      "встроенная память"
+    ],
+    [
+      "30092949",
+      "цвет"
+    ],
+    [
+      "400633898",
+      "оперативная память"
+    ],
+    [
+      "30091641",
+      "емкость аккумулятора"
+    ],
+    [
+      "400450196",
+      "бренд"
+    ],
+    [
+      "30040718",
+      "встроенная память"
+    ],
+    [
+      "400779330",
+      "диагональ экрана"
+    ],
+    [
+      "scenario-15",
+      "оперативная память"
+    ],
+    [
+      "scenario-16",
+      "цвет"
+    ],
+    [
+      "scenario-17",
+      "цвет"
+    ],
+    [
+      "scenario-18",
+      "диагональ экрана"
+    ],
+    [
+      "scenario-19",
+      "встроенная память"
+    ],
+    [
+      "scenario-20",
+      "цвет"
+    ],
+    [
+      "challenge-037",
+      "оперативная память"
+    ],
+    [
+      "challenge-038",
+      "оперативная память"
+    ],
+    [
+      "challenge-039",
+      "встроенная память"
+    ],
+    [
+      "challenge-040",
+      "диагональ экрана"
+    ],
+    [
+      "challenge-041",
+      "емкость аккумулятора"
+    ],
+    [
+      "challenge-042",
+      "цвет"
+    ],
+    [
+      "challenge-043",
+      "процессор"
+    ],
+    [
+      "challenge-044",
+      "бренд"
+    ],
+    [
+      "challenge-045",
+      "накопитель"
+    ],
+    [
+      "challenge-046",
+      "емкость аккумулятора"
+    ],
+    [
+      "challenge-047",
+      "модель"
+    ],
+    [
+      "challenge-048",
+      "диагональ экрана"
+    ],
+    [
+      "challenge-049",
+      "оперативная память"
+    ],
+    [
+      "challenge-050",
+      "цвет"
+    ],
+    [
+      "challenge-051",
+      "бренд"
+    ],
+    [
+      "challenge-052",
+      "диагональ экрана"
+    ],
+    [
+      "challenge-053",
+      "встроенная память"
+    ],
+    [
+      "challenge-054",
+      "оперативная память"
+    ],
+    [
+      "challenge-055",
+      "цвет"
+    ],
+    [
+      "challenge-056",
+      "диагональ экрана"
+    ],
+    [
+      "challenge-057",
+      "емкость аккумулятора"
+    ],
+    [
+      "challenge-058",
+      "процессор"
+    ],
+    [
+      "challenge-059",
+      "бренд"
+    ],
+    [
+      "challenge-060",
+      "модель"
+    ]
+  ],
+  "seconds": 41.32,
+  "validation_loss": 0.12718341467175545,
+  "counts": {
+    "total": 54,
+    "status_ok": 41,
+    "predicted_found": 40,
+    "expected_found": 30,
+    "matched_values": 22,
+    "missing_total": 14,
+    "conflict_total": 10,
+    "missing_ok": 7,
+    "conflict_ok": 4,
+    "valid_schema": 54,
+    "json_objects": 54,
+    "unsupported_found": 10,
+    "strict_answer_ok": 24
+  },
+  "status_accuracy": 0.7593,
+  "per_status": {
+    "found": {
+      "support": 30,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571
+    },
+    "missing": {
+      "support": 14,
+      "precision": 0.7,
+      "recall": 0.5,
+      "f1": 0.5833
+    },
+    "conflict": {
+      "support": 10,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714
+    }
+  },
+  "status_macro_f1": 0.6706,
+  "status_confusion": {
+    "found": {
+      "found": 30
+    },
+    "missing": {
+      "found": 7,
+      "missing": 7
+    },
+    "conflict": {
+      "missing": 3,
+      "found": 3,
+      "conflict": 4
+    }
+  },
+  "schema_valid_rate": 1.0,
+  "json_object_rate": 1.0,
+  "unsupported_found_rate": 0.25,
+  "value_precision": 0.55,
+  "value_recall": 0.7333,
+  "value_f1": 0.6286,
+  "strict_answer_accuracy": 0.4444,
+  "errors": [
+    {
+      "sku": "30095302",
+      "attribute": "процессор",
+      "expected": {
+        "status": "found",
+        "value": "Core i5-12450H",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Core i5-12450H"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "Core i5-12450H",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Устройство имеет потертости и царапины"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400558948",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "SSD512Gb"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "512Gb"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "30096556",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Space Gray"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Gray"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400357943",
+      "attribute": "цвет",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "82XM00FYIN"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "30065780",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "SSD-накопителем на 256 Гб"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "256 Гб"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "401261945",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "8 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "82XQ01CCPS"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400426360",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Grey"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Grey"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "30082310",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "бежевый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "бежевый"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "черный",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "черный"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400503299",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "found",
+        "value": "7000 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Емкость аккумулятора 7000 мА*ч"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "7000 мА*ч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Емкость аккумулятора 7000 мА*ч"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "30091641",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "12/512GB"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400450196",
+      "attribute": "бренд",
+      "expected": {
+        "status": "found",
+        "value": "realme",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "Realme",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Realme"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400779330",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "12.2\"",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "12/512 Гб"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "scenario-15",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "8 ГБ ОЗУ"
+          },
+          {
+            "field": "description",
+            "quote": "оперативной памяти 16 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "scenario-17",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "зеленый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "зеленый"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "зеленый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "Цвет: зеленый"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "scenario-19",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "512GB"
+          },
+          {
+            "field": "description",
+            "quote": "Память телефона составляет 256 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "scenario-20",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "белый",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Корпус белый"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "синий",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Корпус белый"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-039",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Память аппарата 256 гигабайт"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "память аппарата 256 гигабайт"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-040",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Размер собственной матрицы 15,6″"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Размер собственной матрицы 15,6''"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-041",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "found",
+        "value": "5200 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Встроенная батарея имеет номинал 5200 mAh"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "5200 мА",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "встроенная батарея имеет номинал 5200 mAh"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-042",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "серебристый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "Silver"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "Цвет самого смартфона: Silver"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-043",
+      "attribute": "процессор",
+      "expected": {
+        "status": "found",
+        "value": "AMD Ryzen 7 7730U",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Для этого товара указан AMD Ryzen 7 7730U"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "AMD Ryzen 7 7730U",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "То есть для этого товара указан AMD Ryzen 7 7730U"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-044",
+      "attribute": "бренд",
+      "expected": {
+        "status": "found",
+        "value": "HONOR",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Производитель телефона HONOR"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "Honor",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Производитель телефона HONOR"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-046",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "190 г",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Масса устройства 190 г"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-048",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "12\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "1920 на 1200 пикселей"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-049",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "12 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "карточка общая для всех версий"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-053",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "встроенные 128GB"
+          },
+          {
+            "field": "description",
+            "quote": "внутренняя память 256 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "В паспорте этой позиции внутренняя память 256 ГБ"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-055",
+      "attribute": "цвет",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "с чёрным корпусом"
+          },
+          {
+            "field": "seller_attributes",
+            "quote": "Цвет именно заказанной модификации: белый"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "белый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "Цвет именно заказанной модификации: белый"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-056",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "экран 14″"
+          },
+          {
+            "field": "description",
+            "quote": "встроенный дисплей 16 дюймов"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "14\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "屏幕尺寸：14''"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-058",
+      "attribute": "процессор",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Наклейка конфигурации указывает Intel Core i7-1255U"
+          },
+          {
+            "field": "description",
+            "quote": "Паспорт этого же ноутбука указывает AMD Ryzen 7 5825U"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Intel Core i7-1255U"
+          },
+          {
+            "field": "description",
+            "quote": "AMD Ryzen 7 5825U"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-059",
+      "attribute": "бренд",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          },
+          {
+            "field": "description",
+            "quote": "марка самого телефона HONOR"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      }
+    }
+  ],
+  "by_origin": {
+    "authored_challenge": {
+      "counts": {
+        "total": 24,
+        "status_ok": 17,
+        "predicted_found": 14,
+        "expected_found": 8,
+        "matched_values": 4,
+        "missing_total": 8,
+        "conflict_total": 8,
+        "missing_ok": 5,
+        "conflict_ok": 4,
+        "valid_schema": 24,
+        "json_objects": 24,
+        "unsupported_found": 6,
+        "strict_answer_ok": 10
+      },
+      "status_accuracy": 0.7083,
+      "per_status": {
+        "found": {
+          "support": 8,
+          "precision": 0.5714,
+          "recall": 1.0,
+          "f1": 0.7273
+        },
+        "missing": {
+          "support": 8,
+          "precision": 0.8333,
+          "recall": 0.625,
+          "f1": 0.7143
+        },
+        "conflict": {
+          "support": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        }
+      },
+      "status_macro_f1": 0.7028,
+      "status_confusion": {
+        "found": {
+          "found": 8
+        },
+        "missing": {
+          "missing": 5,
+          "found": 3
+        },
+        "conflict": {
+          "found": 3,
+          "conflict": 4,
+          "missing": 1
+        }
+      },
+      "schema_valid_rate": 1.0,
+      "json_object_rate": 1.0,
+      "unsupported_found_rate": 0.4286,
+      "value_precision": 0.2857,
+      "value_recall": 0.5,
+      "value_f1": 0.3636,
+      "strict_answer_accuracy": 0.4167
+    },
+    "authored_scenario": {
+      "counts": {
+        "total": 6,
+        "status_ok": 4,
+        "predicted_found": 2,
+        "expected_found": 2,
+        "matched_values": 1,
+        "missing_total": 2,
+        "conflict_total": 2,
+        "missing_ok": 2,
+        "conflict_ok": 0,
+        "valid_schema": 6,
+        "json_objects": 6,
+        "unsupported_found": 0,
+        "strict_answer_ok": 2
+      },
+      "status_accuracy": 0.6667,
+      "per_status": {
+        "found": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "missing": {
+          "support": 2,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667
+        },
+        "conflict": {
+          "support": 2,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "status_macro_f1": 0.5556,
+      "status_confusion": {
+        "found": {
+          "found": 2
+        },
+        "missing": {
+          "missing": 2
+        },
+        "conflict": {
+          "missing": 2
+        }
+      },
+      "schema_valid_rate": 1.0,
+      "json_object_rate": 1.0,
+      "unsupported_found_rate": 0.0,
+      "value_precision": 0.5,
+      "value_recall": 0.5,
+      "value_f1": 0.5,
+      "strict_answer_accuracy": 0.3333
+    },
+    "source_excerpt": {
+      "counts": {
+        "total": 24,
+        "status_ok": 20,
+        "predicted_found": 24,
+        "expected_found": 20,
+        "matched_values": 17,
+        "missing_total": 4,
+        "conflict_total": 0,
+        "missing_ok": 0,
+        "conflict_ok": 0,
+        "valid_schema": 24,
+        "json_objects": 24,
+        "unsupported_found": 4,
+        "strict_answer_ok": 12
+      },
+      "status_accuracy": 0.8333,
+      "per_status": {
+        "found": {
+          "support": 20,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091
+        },
+        "missing": {
+          "support": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflict": {
+          "support": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "status_macro_f1": 0.303,
+      "status_confusion": {
+        "found": {
+          "found": 20
+        },
+        "missing": {
+          "found": 4
+        },
+        "conflict": {}
+      },
+      "schema_valid_rate": 1.0,
+      "json_object_rate": 1.0,
+      "unsupported_found_rate": 0.1667,
+      "value_precision": 0.7083,
+      "value_recall": 0.85,
+      "value_f1": 0.7727,
+      "strict_answer_accuracy": 0.5
+    }
+  },
+  "predictions": [
+    {
+      "status": "found",
+      "value": "Core i5-12450H",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Устройство имеет потертости и царапины"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "16 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "16Гб"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "15.6\"",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "15.6\""
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "512 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "512Gb"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "серый",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Gray"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "16 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "16/512Gb"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "1 ТБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "1 ТБ"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "серый",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "82XM00FYIN"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "256 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "256 Гб"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "8 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "82XQ01CCPS"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "белый",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "белый"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "Intel Core Ultra 5 226V",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intel Core Ultra 5 226V"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "серый",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Grey"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "512 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "12/512GB"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "8 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "8/256GB"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "черный",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "черный"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "7000 мА*ч",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Емкость аккумулятора 7000 мА*ч"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "256 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "8/256GB"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "белый",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "White"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "12 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "12+256Gb"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "512 ГБ",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "12/512GB"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "Realme",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Realme"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "32 ГБ",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "32Gb"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "12.2\"",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "12/512 Гб"
+        }
+      ]
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "found",
+      "value": "зеленый",
+      "evidence": [
+        {
+          "field": "seller_attributes",
+          "quote": "Цвет: зеленый"
+        }
+      ]
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "found",
+      "value": "синий",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Корпус белый"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "12 ГБ",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Аппаратный модуль имеет ёмкость 12 ГБ"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "32 ГБ",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Общая физическая память 32 ГБ"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "512 ГБ",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "память аппарата 256 гигабайт"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "15.6\"",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Размер собственной матрицы 15,6''"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "5200 мА",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "встроенная батарея имеет номинал 5200 mAh"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "серый",
+      "evidence": [
+        {
+          "field": "seller_attributes",
+          "quote": "Цвет самого смартфона: Silver"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "AMD Ryzen 7 7730U",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "То есть для этого товара указан AMD Ryzen 7 7730U"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "Honor",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Производитель телефона HONOR"
+        }
+      ]
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "found",
+      "value": "190 г",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Масса устройства 190 г"
+        }
+      ]
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "found",
+      "value": "12\"",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "1920 на 1200 пикселей"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "12 ГБ",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "карточка общая для всех версий"
+        }
+      ]
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "found",
+      "value": "256 ГБ",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "В паспорте этой позиции внутренняя память 256 ГБ"
+        }
+      ]
+    },
+    {
+      "status": "conflict",
+      "value": null,
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Общий физический объём ОЗУ 24 ГБ"
+        },
+        {
+          "field": "seller_attributes",
+          "quote": "Физическая RAM: 16 ГБ"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "белый",
+      "evidence": [
+        {
+          "field": "seller_attributes",
+          "quote": "Цвет именно заказанной модификации: белый"
+        }
+      ]
+    },
+    {
+      "status": "found",
+      "value": "14\"",
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "屏幕尺寸：14''"
+        }
+      ]
+    },
+    {
+      "status": "conflict",
+      "value": null,
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Ёмкость штатного аккумулятора заявлена 5000 мАч"
+        },
+        {
+          "field": "seller_attributes",
+          "quote": "Ёмкость штатного аккумулятора: 5500 мАч"
+        }
+      ]
+    },
+    {
+      "status": "conflict",
+      "value": null,
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Intel Core i7-1255U"
+        },
+        {
+          "field": "description",
+          "quote": "AMD Ryzen 7 5825U"
+        }
+      ]
+    },
+    {
+      "status": "missing",
+      "value": null,
+      "evidence": []
+    },
+    {
+      "status": "conflict",
+      "value": null,
+      "evidence": [
+        {
+          "field": "description",
+          "quote": "Модель на заводской наклейке Atlas One"
+        },
+        {
+          "field": "seller_attributes",
+          "quote": "Модель на паспорте этого экземпляра: Atlas Mini"
+        }
+      ]
+    }
+  ]
+}

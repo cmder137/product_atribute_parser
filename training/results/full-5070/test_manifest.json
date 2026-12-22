@@ -1,0 +1,9 @@
+{
+  "adapter_sha256": "0b722255cfeeca204abe711fadc2e5dbf040b97d8ffa1920c5217e7b2c97b252",
+  "test_sha256": "cc49879c5efab9f091c3599bb802be1e50ffe2229319b3355edfb1ea802ee99c",
+  "system_prompt_sha256": "4a70965d8d8bb48d415b4a4e88e6bc14327dc193c97e477316eb3d58cdd6c615",
+  "evaluation_code_sha256": {
+    "evaluate.py": "b29c3a3c9f4520c2e11650ee5b2d1cb2cd36e85506bf107f44dbdb72f0e9f695",
+    "run.py": "4b4183df78452855e0a32882680d53ef13440c513e1d24f8bf1186e50b9a57a9"
+  }
+}
