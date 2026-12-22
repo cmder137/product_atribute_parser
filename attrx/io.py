@@ -1,5 +1,5 @@
-"""Ввод карточек и вывод предсказаний. Колонки выхода — config.OUTPUT_SCHEMA
-(тот же контракт читают eval.py, demo.py и docs/schema_contract.md).
+"""Ввод карточек и вывод предсказаний. Колонки выхода — config.OUTPUT_SCHEMA.
+Форматы документированы в docs/schema_contract.md.
 
   * необязательные колонки category_id, category_name, seller_attributes читаются,
     если они есть во входе (раньше терялись);

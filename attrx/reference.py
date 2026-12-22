@@ -1,14 +1,14 @@
 """Справочные данные, производные от skus.pkl / query_clicks (ленивая загрузка, без
 побочных эффектов при импорте).
 
-    category_id -> название категории          reports/category_stats.csv (build_dataset.py)
-    category_id -> схема и трафиковые веса      reports/attr_weights.csv   (build_dataset.py / run_block_6.py)
-    допустимые значения атрибутов               resources/dictionary.json  (build_gold.py)
+    category_id -> название категории          reports/category_stats.csv
+    category_id -> схема и трафиковые веса      reports/attr_weights.csv
+    допустимые значения атрибутов               resources/dictionary.json
     лексикон брендов                            dictionary["бренд"] + data/processed/offers.parquet:vendor
-    калибровка уверенности                      resources/calibration.json (tools/calibrate.py)
+    калибровка уверенности                      resources/calibration.json
 
-Если файла нет — пишем WARNING один раз и работаем без него (status() показывает,
-что именно загружено; run.py кладёт это в output/*.stats.json — без «тихой деградации»).
+Если опционального файла нет, выводится предупреждение и используются доступные
+данные. Метод status() показывает, какие справочные данные загружены.
 """
 from __future__ import annotations
 
@@ -110,7 +110,7 @@ class Reference:
         p = self._path(p)
         if not p.exists():
             self.loaded[p.name] = "missing"
-            log.warning("Нет файла %s (создаётся командой make data) — работаем без него", p)
+            log.warning("Не найден опциональный файл %s — используются доступные справочные данные", p)
             return []
         with open(p, encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))

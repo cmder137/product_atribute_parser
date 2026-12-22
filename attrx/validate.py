@@ -3,7 +3,7 @@
 Пороги и статусы — только из attrx.config (decide_status). Старые статусы
 «accepted/review» и импорт несуществующего THRESHOLD удалены.
 
-Формат справочника resources/dictionary.json (строит build_gold.py):
+Формат опционального справочника resources/dictionary.json:
     {"бренд": ["Samsung", "Apple", ...], "цвет": ["черный", ...], ...}
 В памяти: {attr: {свёрнутое_значение: каноническое_написание}}.
 """

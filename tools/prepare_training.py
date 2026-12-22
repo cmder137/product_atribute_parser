@@ -1,4 +1,4 @@
-"""Build evidence-backed weak SFT examples from trusted hackathon files."""
+"""Build evidence-backed weak SFT examples from a trusted product catalog export."""
 import argparse
 import hashlib
 import json

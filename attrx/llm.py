@@ -1,16 +1,16 @@
-"""LLM-слой гибридного пайплайна. Вызывается ТОЛЬКО для обязательных атрибутов,
+"""Встроенный LLM-клиент ядра attrx для режима hybrid. Вызывается для обязательных атрибутов,
 которые правила не нашли или нашли с уверенностью ниже LLM_TRIGGER_CONF.
 Всё, что вернула модель, проходит жёсткую проверку; не прошедшее — выбрасывается.
 
 Параметры — attrx.config.LLM_CONFIG, полное описание — docs/llm_integration.md:
-    шлюз        OpenAI-совместимый: OPENAI_BASE_URL + OPENAI_API_KEY (на VM заданы в /opt/hackathon/ai.env)
-    модель      ai-sage/GigaChat3-10B-A1.8B (12,20 ₽ / 1 млн токенов на вход и выход)
+    шлюз        OpenAI-совместимый: OPENAI_BASE_URL + OPENAI_API_KEY
+    модель      LLM_MODEL (значение по умолчанию задаётся в config)
     temperature 0, max_tokens 300, timeout 25 c, 2 повтора на 429/5xx/сеть, без stream
     вывод       JSON {"items":[{"attribute","raw_value","source_span"}]}
     кэш         cache/llm_cache.jsonl (построчная дозапись; повторный запрос бесплатен)
-    бюджет      LLM_BUDGET_RUB (по умолчанию 30 ₽ из 300 ₽/день) и LLM_MAX_CALLS
+    бюджет      LLM_BUDGET_RUB (расчётный внутренний лимит 30 ₽) и LLM_MAX_CALLS
     fallback    нет ключа / квота / 401-403 / 5 ошибок подряд -> LLM отключается, работают правила
-    выключатель HACKATHON_LLM_DISABLE=1
+    выключатель ATTRX_LLM_DISABLE=1
 
 Anti-hallucination (почему LLM нельзя верить на слово):
     1. attribute должен быть среди запрошенных, иначе значение отбрасывается;
@@ -19,8 +19,8 @@ Anti-hallucination (почему LLM нельзя верить на слово):
     4. «уверенность» модели не используем — самооценки LLM не откалиброваны.
        Уверенность задаёт пайплайн: 0.75 (manual) или 0.85 (auto), если значение
        подтверждено справочником/парсером единиц (см. attrx.extract).
-Отброшенные ответы считаются в stats()["rejected_unsupported"] — это
-Unsupported Value Rate для защиты.
+Отброшенные ответы учитываются в stats()["rejected_unsupported"].
+В приложении Streamlit используется отдельный клиент model_client.ChatModel.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ from .normalize import fold
 from .validate import fold_ws
 
 log = logging.getLogger(__name__)
-DISABLE_ENV = "HACKATHON_LLM_DISABLE"
+DISABLE_ENV = "ATTRX_LLM_DISABLE"
 
 SYSTEM_PROMPT = ("Ты извлекаешь характеристики товара из текста карточки маркетплейса. "
                  "Отвечай только JSON без пояснений и без markdown.")
@@ -61,7 +61,7 @@ USER_PROMPT = """Категория: {category}
 def _http_post(url: str, headers: dict, payload: dict, timeout: float) -> dict:
     req = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                                  headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as resp:      # noqa: S310 (шлюз хакатона)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:      # noqa: S310 (настроенный API)
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -310,7 +310,7 @@ _DEFAULT: LLMClient | None = None
 
 
 def get_llm() -> LLMClient:
-    """Общий клиент процесса (run.py, demo.py, llm_layer.py используют один и тот же)."""
+    """Общий клиент процесса для вызовов ядра attrx."""
     global _DEFAULT
     if _DEFAULT is None:
         _DEFAULT = LLMClient()
@@ -323,7 +323,7 @@ def set_llm(client: LLMClient | None) -> None:
 
 
 def ping() -> int:
-    """python -m attrx.llm : проверка ключа/шлюза одним коротким запросом (~0,01 ₽)."""
+    """python -m attrx.llm: проверка настроенного API коротким запросом."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     cli = LLMClient(cache_path=None)
     print(f"model={cli.model} base_url={cli.base_url or '-'} key_set={bool(cli.api_key)}")
