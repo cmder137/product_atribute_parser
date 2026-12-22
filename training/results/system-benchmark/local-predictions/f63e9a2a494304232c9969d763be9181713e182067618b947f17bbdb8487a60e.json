@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон realme, карточка T19",
+    "description": "Заказанная модификация с чёрным корпусом.",
+    "seller_attributes": "Цвет именно заказанной модификации: белый",
+    "attribute": "цвет"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "белый",
+    "evidence": [
+      {
+        "field": "seller_attributes",
+        "quote": "Цвет именно заказанной модификации: белый"
+      }
+    ]
+  },
+  "seconds": 8.703
+}

@@ -1,0 +1,24 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон Honor, карточка T24",
+    "description": "Модель на заводской наклейке Atlas One.",
+    "seller_attributes": "Модель на паспорте этого экземпляра: Atlas Mini",
+    "attribute": "модель"
+  },
+  "prediction": {
+    "status": "conflict",
+    "value": null,
+    "evidence": [
+      {
+        "field": "description",
+        "quote": "Модель на заводской наклейке Atlas One"
+      },
+      {
+        "field": "seller_attributes",
+        "quote": "Модель на паспорте этого экземпляра: Atlas Mini"
+      }
+    ]
+  },
+  "seconds": 13.234
+}

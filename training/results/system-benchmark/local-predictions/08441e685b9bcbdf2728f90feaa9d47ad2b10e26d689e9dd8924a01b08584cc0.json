@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон HONOR 8C 32Gb Gold (BKK-L21)",
+    "description": "",
+    "seller_attributes": "",
+    "attribute": "встроенная память"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "32 ГБ",
+    "evidence": [
+      {
+        "field": "title",
+        "quote": "32Gb"
+      }
+    ]
+  },
+  "seconds": 10.765
+}

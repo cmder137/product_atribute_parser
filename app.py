@@ -15,7 +15,7 @@ from model_client import ChatModel, ModelError
 
 ROOT = Path(__file__).resolve().parent
 PAGES = {"Обзор": "dashboard", "Очередь проверки": "inbox", "Помощник": "forum",
-         "Импорт": "file_upload", "Настройки LLM": "settings"}
+         "Импорт": "file_upload", "Настройки LLM": "settings", "Эксперимент": "science"}
 REASONS = {
     "not_found": "Значение не найдено", "conflict": "Расхождение источников",
     "low_confidence": "Недостаточно уверенности", "low_information_card": "Мало данных о товаре",
@@ -247,6 +247,38 @@ def settings_page(model):
         (st.success if notice[0] else st.error)(notice[1])
 
 
+def experiment_page(model):
+    from time import monotonic, sleep
+    from training.system_eval import DEFAULT_OUTPUT, cloud
+
+    st.title("Оценка системы")
+    st.caption("Отложенная выборка из 54 заданий и отдельные проверки импорта, решений и помощника.")
+    output = DEFAULT_OUTPUT
+    local_report = output / "rules-local.json"
+    complete = (output / "workflow.json").exists() and (output / "rules-local-cloud.json").exists()
+    if complete:
+        st.success("Облачный эксперимент завершён. Отчёты сохранены в local/system-benchmark.")
+        return
+    done = len(list((output / "rules-local").glob("*.json")))
+    st.write(f"Локальный этап — {done}/54")
+    st.caption("По завершении локального этапа будет выполнено до 108 запросов для оценки и дополнительные "
+               "запросы на две демонстрационные карточки и помощника.")
+    if st.button("Запустить облачное тестирование", type="primary", disabled=not model.available):
+        status = st.empty()
+        try:
+            deadline = monotonic() + 45 * 60
+            while not local_report.exists():
+                if monotonic() >= deadline:
+                    raise ValueError("Локальный эксперимент не завершён. Повторите запуск после его окончания.")
+                done = len(list((output / "rules-local").glob("*.json")))
+                status.info(f"Ожидаем локальный этап: {done}/54")
+                sleep(5)
+            cloud(model, progress=lambda message: status.info(message))
+            status.success("Эксперимент завершён. Отчёты сохранены.")
+        except (ModelError, OSError, ValueError, RuntimeError) as exc:
+            status.error(str(exc))
+
+
 def main():
     st.set_page_config(page_title="Каталог техники", layout="wide", page_icon=":material/inventory_2:")
     st.markdown(f"<style>{(ROOT / 'catalog_ui.css').read_text(encoding='utf8')}</style>", unsafe_allow_html=True)
@@ -259,7 +291,7 @@ def main():
                         'Каталог техники</div>', unsafe_allow_html=True)
             for label, icon in PAGES.items():
                 st.button(label, icon=f":material/{icon}:", type="primary" if page == label else "tertiary",
-                          on_click=go, args=(label,), disabled=not batches and label not in {"Импорт", "Настройки LLM"},
+                          on_click=go, args=(label,), disabled=not batches and label not in {"Импорт", "Настройки LLM", "Эксперимент"},
                           use_container_width=True)
             st.caption("LLM настроена" if model.available else "LLM не настроена")
             if batches:
@@ -275,6 +307,9 @@ def main():
                     frame = frame[frame.supplier.isin(suppliers)]
         if page == "Настройки LLM":
             settings_page(model)
+            return
+        if page == "Эксперимент":
+            experiment_page(model)
             return
         if page == "Импорт" or not batches:
             import_page(db, model)

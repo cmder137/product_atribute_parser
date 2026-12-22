@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон realme, карточка T10",
+    "description": "Аккумулятор выдерживает 1000 циклов; масса устройства 190 г.",
+    "seller_attributes": "",
+    "attribute": "емкость аккумулятора"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "190 г",
+    "evidence": [
+      {
+        "field": "description",
+        "quote": "Масса устройства 190 г"
+      }
+    ]
+  },
+  "seconds": 8.672
+}

@@ -1,0 +1,15 @@
+{
+  "input": {
+    "category": "Ноутбуки",
+    "title": "Портативный компьютер, карточка T15",
+    "description": "В комплекте док-станция Lenovo. Производитель портативного компьютера отсутствует в документах.",
+    "seller_attributes": "",
+    "attribute": "бренд"
+  },
+  "prediction": {
+    "status": "missing",
+    "value": null,
+    "evidence": []
+  },
+  "seconds": 4.875
+}

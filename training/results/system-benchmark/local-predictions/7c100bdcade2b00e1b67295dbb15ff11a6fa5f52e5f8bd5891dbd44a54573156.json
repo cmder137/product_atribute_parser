@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Ноутбуки",
+    "title": "Ноутбук Lenovo IdeaPad Slim 3 15AMN8 (82XQ01CCPS)",
+    "description": "",
+    "seller_attributes": "",
+    "attribute": "оперативная память"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "8 ГБ",
+    "evidence": [
+      {
+        "field": "title",
+        "quote": "82XQ01CCPS"
+      }
+    ]
+  },
+  "seconds": 8.671
+}

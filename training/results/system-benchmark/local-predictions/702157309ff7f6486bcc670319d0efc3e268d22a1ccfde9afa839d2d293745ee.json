@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон realme 16 Pro 5G RMX5120 12/512 Гб Бежевый",
+    "description": "",
+    "seller_attributes": "",
+    "attribute": "диагональ экрана"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "12.2\"",
+    "evidence": [
+      {
+        "field": "title",
+        "quote": "12/512 Гб"
+      }
+    ]
+  },
+  "seconds": 9.344
+}

@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Телефон, карточка T08",
+    "description": "Чехол Lexon. Производитель телефона HONOR.",
+    "seller_attributes": "",
+    "attribute": "бренд"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "Honor",
+    "evidence": [
+      {
+        "field": "description",
+        "quote": "Производитель телефона HONOR"
+      }
+    ]
+  },
+  "seconds": 7.906
+}

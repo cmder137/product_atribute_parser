@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон realme, карточка T06",
+    "description": "Синий чехол закрывает заднюю панель.",
+    "seller_attributes": "Цвет самого смартфона: Silver",
+    "attribute": "цвет"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "серый",
+    "evidence": [
+      {
+        "field": "seller_attributes",
+        "quote": "Цвет самого смартфона: Silver"
+      }
+    ]
+  },
+  "seconds": 8.234
+}

@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Ноутбуки",
+    "title": "Ноутбук Lenovo IdeaPad Slim 3 15AHP10 AMD Ryzen 7 8840HS/16Gb/SSD512Gb/15.3\"/IPS/WUXGA/1920x1200/60Hz/NoOS/Luna Grey (83KA001BRK)",
+    "description": "",
+    "seller_attributes": "",
+    "attribute": "накопитель"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "512 ГБ",
+    "evidence": [
+      {
+        "field": "title",
+        "quote": "512Gb"
+      }
+    ]
+  },
+  "seconds": 173.344
+}

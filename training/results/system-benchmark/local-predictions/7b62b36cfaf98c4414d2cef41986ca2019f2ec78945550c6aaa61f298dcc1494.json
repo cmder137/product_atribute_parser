@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Ноутбуки",
+    "title": "Ноутбук Lenovo IdeaPad Slim 3 15ABR8 82XM00FYIN",
+    "description": "",
+    "seller_attributes": "",
+    "attribute": "цвет"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "серый",
+    "evidence": [
+      {
+        "field": "title",
+        "quote": "82XM00FYIN"
+      }
+    ]
+  },
+  "seconds": 12.609
+}

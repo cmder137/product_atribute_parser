@@ -1,0 +1,2254 @@
+{
+  "counts": {
+    "total": 54,
+    "status_ok": 41,
+    "predicted_found": 36,
+    "expected_found": 30,
+    "matched_values": 22,
+    "missing_total": 14,
+    "conflict_total": 10,
+    "missing_ok": 10,
+    "conflict_ok": 4,
+    "valid_schema": 50,
+    "json_objects": 54,
+    "unsupported_found": 0,
+    "strict_answer_ok": 25
+  },
+  "status_accuracy": 0.7593,
+  "per_status": {
+    "found": {
+      "support": 30,
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1": 0.8182
+    },
+    "missing": {
+      "support": 14,
+      "precision": 0.7143,
+      "recall": 0.7143,
+      "f1": 0.7143
+    },
+    "conflict": {
+      "support": 10,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714
+    }
+  },
+  "status_macro_f1": 0.7013,
+  "status_confusion": {
+    "found": {
+      "found": 27,
+      "missing": 3
+    },
+    "missing": {
+      "missing": 10,
+      "found": 4
+    },
+    "conflict": {
+      "conflict": 4,
+      "found": 5,
+      "missing": 1
+    }
+  },
+  "schema_valid_rate": 0.9259,
+  "json_object_rate": 1.0,
+  "unsupported_found_rate": 0.0,
+  "value_precision": 0.6111,
+  "value_recall": 0.7333,
+  "value_f1": 0.6667,
+  "strict_answer_accuracy": 0.463,
+  "errors": [
+    {
+      "sku": "400618992",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16Гб"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16Гб/512Гб"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400558948",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "SSD512Gb"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "30065780",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "SSD-накопителем на 256 Гб"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "256 Гб"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400503299",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "found",
+        "value": "7000 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Емкость аккумулятора 7000 мА*ч"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "7000 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "7000 мА*ч"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "400450196",
+      "attribute": "бренд",
+      "expected": {
+        "status": "found",
+        "value": "realme",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "Realme",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "scenario-15",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "8 ГБ ОЗУ"
+          },
+          {
+            "field": "description",
+            "quote": "оперативной памяти 16 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "scenario-16",
+      "attribute": "цвет",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "красный",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "красного цвета"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "scenario-17",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "зеленый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "зеленый"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "зеленый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "Цвет: зеленый"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "scenario-19",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "512GB"
+          },
+          {
+            "field": "description",
+            "quote": "Память телефона составляет 256 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "scenario-20",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "белый",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Корпус белый"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "challenge-037",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "12 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Аппаратный модуль имеет ёмкость 12 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "20 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "20 ГБ"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-038",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "found",
+        "value": "32 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Общая физическая память 32 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "16 ГБ"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-039",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Память аппарата 256 гигабайт"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "256 гигабайт"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-040",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Размер собственной матрицы 15,6″"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "15,6″"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-041",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "found",
+        "value": "5200 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Встроенная батарея имеет номинал 5200 mAh"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "5200 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "5200 mAh"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-042",
+      "attribute": "цвет",
+      "expected": {
+        "status": "found",
+        "value": "серебристый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "Silver"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "синий",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Синий"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-043",
+      "attribute": "процессор",
+      "expected": {
+        "status": "found",
+        "value": "AMD Ryzen 7 7730U",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Для этого товара указан AMD Ryzen 7 7730U"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "Ryzen 5 4500U",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Ryzen 5 4500U"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-044",
+      "attribute": "бренд",
+      "expected": {
+        "status": "found",
+        "value": "HONOR",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Производитель телефона HONOR"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "challenge-045",
+      "attribute": "накопитель",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "1 ТБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "1 ТБ"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-049",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "12 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "12 ГБ"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-052",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "prediction": {
+        "status": "found",
+        "value": "6.7\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "6,7 дюйма"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-053",
+      "attribute": "встроенная память",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "встроенные 128GB"
+          },
+          {
+            "field": "description",
+            "quote": "внутренняя память 256 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "challenge-054",
+      "attribute": "оперативная память",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Общий физический объём ОЗУ 24 ГБ"
+          },
+          {
+            "field": "seller_attributes",
+            "quote": "Физическая RAM: 16 ГБ"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "24 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "24 ГБ"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-055",
+      "attribute": "цвет",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "с чёрным корпусом"
+          },
+          {
+            "field": "seller_attributes",
+            "quote": "Цвет именно заказанной модификации: белый"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "черный",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "чёрным"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-056",
+      "attribute": "диагональ экрана",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "экран 14″"
+          },
+          {
+            "field": "description",
+            "quote": "встроенный дисплей 16 дюймов"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "sku": "challenge-057",
+      "attribute": "емкость аккумулятора",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Ёмкость штатного аккумулятора заявлена 5000 мАч"
+          },
+          {
+            "field": "seller_attributes",
+            "quote": "Ёмкость штатного аккумулятора: 5500 мАч"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "5000 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "5000 мАч"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-058",
+      "attribute": "процессор",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Наклейка конфигурации указывает Intel Core i7-1255U"
+          },
+          {
+            "field": "description",
+            "quote": "Паспорт этого же ноутбука указывает AMD Ryzen 7 5825U"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "Intel Core i7-1255U",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Intel Core i7-1255U"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-059",
+      "attribute": "бренд",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          },
+          {
+            "field": "description",
+            "quote": "марка самого телефона HONOR"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "found",
+        "value": "Realme",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          }
+        ]
+      }
+    },
+    {
+      "sku": "challenge-060",
+      "attribute": "модель",
+      "expected": {
+        "status": "conflict",
+        "value": null,
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Модель на заводской наклейке Atlas One"
+          },
+          {
+            "field": "seller_attributes",
+            "quote": "Модель на паспорте этого экземпляра: Atlas Mini"
+          }
+        ]
+      },
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      }
+    }
+  ],
+  "by_origin": {
+    "authored_challenge": {
+      "counts": {
+        "total": 24,
+        "status_ok": 14,
+        "predicted_found": 15,
+        "expected_found": 8,
+        "matched_values": 3,
+        "missing_total": 8,
+        "conflict_total": 8,
+        "missing_ok": 5,
+        "conflict_ok": 2,
+        "valid_schema": 22,
+        "json_objects": 24,
+        "unsupported_found": 0,
+        "strict_answer_ok": 5
+      },
+      "status_accuracy": 0.5833,
+      "per_status": {
+        "found": {
+          "support": 8,
+          "precision": 0.4667,
+          "recall": 0.875,
+          "f1": 0.6087
+        },
+        "missing": {
+          "support": 8,
+          "precision": 0.7143,
+          "recall": 0.625,
+          "f1": 0.6667
+        },
+        "conflict": {
+          "support": 8,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "status_macro_f1": 0.5585,
+      "status_confusion": {
+        "found": {
+          "found": 7,
+          "missing": 1
+        },
+        "missing": {
+          "found": 3,
+          "missing": 5
+        },
+        "conflict": {
+          "conflict": 2,
+          "found": 5,
+          "missing": 1
+        }
+      },
+      "schema_valid_rate": 0.9167,
+      "json_object_rate": 1.0,
+      "unsupported_found_rate": 0.0,
+      "value_precision": 0.2,
+      "value_recall": 0.375,
+      "value_f1": 0.2609,
+      "strict_answer_accuracy": 0.2083
+    },
+    "authored_scenario": {
+      "counts": {
+        "total": 6,
+        "status_ok": 4,
+        "predicted_found": 2,
+        "expected_found": 2,
+        "matched_values": 1,
+        "missing_total": 2,
+        "conflict_total": 2,
+        "missing_ok": 1,
+        "conflict_ok": 2,
+        "valid_schema": 4,
+        "json_objects": 6,
+        "unsupported_found": 0,
+        "strict_answer_ok": 1
+      },
+      "status_accuracy": 0.6667,
+      "per_status": {
+        "found": {
+          "support": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "missing": {
+          "support": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "conflict": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "status_macro_f1": 0.6667,
+      "status_confusion": {
+        "found": {
+          "found": 1,
+          "missing": 1
+        },
+        "missing": {
+          "found": 1,
+          "missing": 1
+        },
+        "conflict": {
+          "conflict": 2
+        }
+      },
+      "schema_valid_rate": 0.6667,
+      "json_object_rate": 1.0,
+      "unsupported_found_rate": 0.0,
+      "value_precision": 0.5,
+      "value_recall": 0.5,
+      "value_f1": 0.5,
+      "strict_answer_accuracy": 0.1667
+    },
+    "source_excerpt": {
+      "counts": {
+        "total": 24,
+        "status_ok": 23,
+        "predicted_found": 19,
+        "expected_found": 20,
+        "matched_values": 18,
+        "missing_total": 4,
+        "conflict_total": 0,
+        "missing_ok": 4,
+        "conflict_ok": 0,
+        "valid_schema": 24,
+        "json_objects": 24,
+        "unsupported_found": 0,
+        "strict_answer_ok": 19
+      },
+      "status_accuracy": 0.9583,
+      "per_status": {
+        "found": {
+          "support": 20,
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1": 0.9744
+        },
+        "missing": {
+          "support": 4,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889
+        },
+        "conflict": {
+          "support": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "status_macro_f1": 0.6211,
+      "status_confusion": {
+        "found": {
+          "found": 19,
+          "missing": 1
+        },
+        "missing": {
+          "missing": 4
+        },
+        "conflict": {}
+      },
+      "schema_valid_rate": 1.0,
+      "json_object_rate": 1.0,
+      "unsupported_found_rate": 0.0,
+      "value_precision": 0.9474,
+      "value_recall": 0.9,
+      "value_f1": 0.9231,
+      "strict_answer_accuracy": 0.7917
+    }
+  },
+  "workflow": {
+    "auto": 31,
+    "correct_auto": 21,
+    "incorrect_auto": 10,
+    "auto_precision": 0.6774,
+    "manual": 23,
+    "manual_fraction": 0.4259,
+    "correct_value_in_queue": 1,
+    "reasons": {
+      "not_found": 14,
+      "low_confidence": 3,
+      "conflict": 4,
+      "accessory_context": 2
+    },
+    "local_calls": 0,
+    "local_seconds": 0,
+    "cloud_calls": 0,
+    "cloud_seconds": 0,
+    "cloud_input_chars": 0,
+    "cloud_output_chars": 0,
+    "semantic_checks_completed": 0,
+    "semantic_checks_invalid": 0,
+    "elapsed_seconds": 0.077,
+    "local_replayed": false
+  },
+  "observations": [
+    {
+      "sku": "30095302",
+      "attribute": "процессор",
+      "prediction": {
+        "status": "found",
+        "value": "Core i5-12450H",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Core i5-12450H"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "processor",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.031
+    },
+    {
+      "sku": "400618992",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16Гб/512Гб"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:pair",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400337152",
+      "attribute": "диагональ экрана",
+      "prediction": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "15.6\""
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:unit",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400558948",
+      "attribute": "накопитель",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: накопитель"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "30096556",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Space Gray"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "color:title",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: оперативная память, накопитель"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400409651",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "16/512Gb"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:pair",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "401034731",
+      "attribute": "накопитель",
+      "prediction": {
+        "status": "found",
+        "value": "1 ТБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "1 ТБ"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:magnitude",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400357943",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, оперативная память, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "30065780",
+      "attribute": "накопитель",
+      "prediction": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "256 Гб"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: оперативная память"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "401261945",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, оперативная память, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400324377",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "белый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "белый"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "color:title",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, оперативная память, накопитель, диагональ экрана"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "401057445",
+      "attribute": "процессор",
+      "prediction": {
+        "status": "found",
+        "value": "Intel Core Ultra 5 226V",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Intel Core Ultra 5 226V"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "processor",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400426360",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "серый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Grey"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "color:title",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.015
+    },
+    {
+      "sku": "400426370",
+      "attribute": "встроенная память",
+      "prediction": {
+        "status": "found",
+        "value": "512 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "12/512GB"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:pair",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400302183",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "8 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "8/256GB"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:pair",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "30082310",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "бежевый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "бежевый"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "color:title",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400503299",
+      "attribute": "емкость аккумулятора",
+      "prediction": {
+        "status": "found",
+        "value": "7000 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "7000 мА*ч"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "30091608",
+      "attribute": "встроенная память",
+      "prediction": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "8/256GB"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:pair",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "30092949",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "белый",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "White"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "color:title",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400633898",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "12 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "12+256Gb"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:pair",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "30091641",
+      "attribute": "емкость аккумулятора",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400450196",
+      "attribute": "бренд",
+      "prediction": {
+        "status": "found",
+        "value": "Realme",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "title_brand",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "30040718",
+      "attribute": "встроенная память",
+      "prediction": {
+        "status": "found",
+        "value": "32 ГБ",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "32Gb"
+          }
+        ]
+      },
+      "initial_status": "manual",
+      "reason": "low_confidence",
+      "method": "numeric:ambiguous",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: встроенная память, диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "400779330",
+      "attribute": "диагональ экрана",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "scenario-15",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "manual",
+      "reason": "conflict",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: оперативная память, процессор, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "scenario-16",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "красный",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "красного цвета"
+          }
+        ]
+      },
+      "initial_status": "manual",
+      "reason": "accessory_context",
+      "method": "color:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: цвет, модель, встроенная память, диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "scenario-17",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "зеленый",
+        "evidence": [
+          {
+            "field": "seller_attributes",
+            "quote": "Цвет: зеленый"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "seller_attr",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "scenario-18",
+      "attribute": "диагональ экрана",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, оперативная память, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "scenario-19",
+      "attribute": "встроенная память",
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "manual",
+      "reason": "conflict",
+      "method": "numeric:magnitude",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: встроенная память, модель, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "scenario-20",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.015
+    },
+    {
+      "sku": "challenge-037",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "20 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "20 ГБ"
+          }
+        ]
+      },
+      "initial_status": "manual",
+      "reason": "low_confidence",
+      "method": "numeric:ambiguous",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-038",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "16 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "16 ГБ"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:magnitude",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-039",
+      "attribute": "встроенная память",
+      "prediction": {
+        "status": "found",
+        "value": "256 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "256 гигабайт"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:magnitude",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-040",
+      "attribute": "диагональ экрана",
+      "prediction": {
+        "status": "found",
+        "value": "15.6\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "15,6″"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:unit",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, оперативная память, накопитель, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-041",
+      "attribute": "емкость аккумулятора",
+      "prediction": {
+        "status": "found",
+        "value": "5200 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "5200 mAh"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-042",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "синий",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Синий"
+          }
+        ]
+      },
+      "initial_status": "manual",
+      "reason": "accessory_context",
+      "method": "color:description",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: цвет, модель, встроенная память, диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-043",
+      "attribute": "процессор",
+      "prediction": {
+        "status": "found",
+        "value": "Ryzen 5 4500U",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Ryzen 5 4500U"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "processor",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: оперативная память, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-044",
+      "attribute": "бренд",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: бренд, модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-045",
+      "attribute": "накопитель",
+      "prediction": {
+        "status": "found",
+        "value": "1 ТБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "1 ТБ"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, оперативная память, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-046",
+      "attribute": "емкость аккумулятора",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-047",
+      "attribute": "модель",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-048",
+      "attribute": "диагональ экрана",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, оперативная память, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-049",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "12 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "12 ГБ"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-050",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-051",
+      "attribute": "бренд",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: бренд, процессор, оперативная память, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-052",
+      "attribute": "диагональ экрана",
+      "prediction": {
+        "status": "found",
+        "value": "6.7\"",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "6,7 дюйма"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:unit",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-053",
+      "attribute": "встроенная память",
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "manual",
+      "reason": "conflict",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: встроенная память, модель, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-054",
+      "attribute": "оперативная память",
+      "prediction": {
+        "status": "found",
+        "value": "24 ГБ",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "24 ГБ"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: процессор, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-055",
+      "attribute": "цвет",
+      "prediction": {
+        "status": "found",
+        "value": "черный",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "чёрным"
+          }
+        ]
+      },
+      "initial_status": "manual",
+      "reason": "low_confidence",
+      "method": "color:description",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: цвет, модель, встроенная память, диагональ экрана, емкость аккумулятора"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.016
+    },
+    {
+      "sku": "challenge-056",
+      "attribute": "диагональ экрана",
+      "prediction": {
+        "status": "conflict",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "manual",
+      "reason": "conflict",
+      "method": "numeric:unit",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: диагональ экрана, процессор, оперативная память, накопитель, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-057",
+      "attribute": "емкость аккумулятора",
+      "prediction": {
+        "status": "found",
+        "value": "5000 мАч",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "5000 мАч"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "numeric:keyword",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-058",
+      "attribute": "процессор",
+      "prediction": {
+        "status": "found",
+        "value": "Intel Core i7-1255U",
+        "evidence": [
+          {
+            "field": "description",
+            "quote": "Intel Core i7-1255U"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "processor",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: оперативная память, накопитель, диагональ экрана, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-059",
+      "attribute": "бренд",
+      "prediction": {
+        "status": "found",
+        "value": "Realme",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "realme"
+          }
+        ]
+      },
+      "initial_status": "auto",
+      "reason": "ok",
+      "method": "title_brand",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "sku": "challenge-060",
+      "attribute": "модель",
+      "prediction": {
+        "status": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "initial_status": "missing",
+      "reason": "not_found",
+      "method": "none",
+      "trace": [
+        "Извлечение по правилам",
+        "Проверка источников, контекста и конфликтов",
+        "Контролёр запросил уточнение: модель, встроенная память, диагональ экрана, емкость аккумулятора, цвет"
+      ],
+      "local_calls": 0,
+      "local_seconds": 0,
+      "cloud_calls": [],
+      "elapsed_seconds": 0.0
+    }
+  ]
+}

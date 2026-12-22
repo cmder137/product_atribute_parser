@@ -1,0 +1,15 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон Honor, карточка T14",
+    "description": "Прозрачный чехол и голубая упаковка. Цвет самого телефона не указан.",
+    "seller_attributes": "",
+    "attribute": "цвет"
+  },
+  "prediction": {
+    "status": "missing",
+    "value": null,
+    "evidence": []
+  },
+  "seconds": 4.765
+}

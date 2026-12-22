@@ -1,0 +1,15 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон Honor, карточка T11",
+    "description": "Артикул продавца 23018. Товар находится на временной витрине.",
+    "seller_attributes": "",
+    "attribute": "модель"
+  },
+  "prediction": {
+    "status": "missing",
+    "value": null,
+    "evidence": []
+  },
+  "seconds": 4.688
+}

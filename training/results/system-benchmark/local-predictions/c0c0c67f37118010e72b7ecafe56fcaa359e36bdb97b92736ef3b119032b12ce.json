@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон Honor, карточка T01",
+    "description": "Система показывает расширенную память 20 ГБ. Аппаратный модуль имеет ёмкость 12 ГБ.",
+    "seller_attributes": "",
+    "attribute": "оперативная память"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "12 ГБ",
+    "evidence": [
+      {
+        "field": "description",
+        "quote": "Аппаратный модуль имеет ёмкость 12 ГБ"
+      }
+    ]
+  },
+  "seconds": 9.985
+}

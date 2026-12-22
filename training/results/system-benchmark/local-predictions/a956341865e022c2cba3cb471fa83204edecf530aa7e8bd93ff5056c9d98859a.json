@@ -1,0 +1,15 @@
+{
+  "input": {
+    "category": "Ноутбуки",
+    "title": "Ноутбук Lenovo",
+    "description": "Подключается к внешнему монитору 27 дюймов.",
+    "seller_attributes": "",
+    "attribute": "диагональ экрана"
+  },
+  "prediction": {
+    "status": "missing",
+    "value": null,
+    "evidence": []
+  },
+  "seconds": 4.859
+}

@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон Xiaomi Redmi Note 12 8/256 ГБ",
+    "description": "Экран 6,5 дюйма. Аккумулятор 5000 мАч. Упаковка белая. Телефон выполнен в черном цвете.",
+    "seller_attributes": "",
+    "attribute": "цвет"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "черный",
+    "evidence": [
+      {
+        "field": "description",
+        "quote": "Телефон выполнен в черном цвете"
+      }
+    ]
+  },
+  "seconds": 67.718
+}

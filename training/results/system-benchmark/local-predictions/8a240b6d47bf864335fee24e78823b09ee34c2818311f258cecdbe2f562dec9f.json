@@ -1,0 +1,15 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон HONOR",
+    "description": "В подарок зарядный кабель красного цвета.",
+    "seller_attributes": "",
+    "attribute": "цвет"
+  },
+  "prediction": {
+    "status": "missing",
+    "value": null,
+    "evidence": []
+  },
+  "seconds": 5.328
+}

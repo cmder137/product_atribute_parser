@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Смартфоны",
+    "title": "Смартфон realme",
+    "description": "Корпус белый, накладка синяя.",
+    "seller_attributes": "",
+    "attribute": "цвет"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "синий",
+    "evidence": [
+      {
+        "field": "description",
+        "quote": "Корпус белый"
+      }
+    ]
+  },
+  "seconds": 7.234
+}

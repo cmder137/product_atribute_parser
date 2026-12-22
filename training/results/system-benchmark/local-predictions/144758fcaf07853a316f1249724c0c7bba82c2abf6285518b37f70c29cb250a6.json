@@ -1,0 +1,20 @@
+{
+  "input": {
+    "category": "Ноутбуки",
+    "title": "Ноутбук Lenovo, карточка T12",
+    "description": "Встроенный дисплей имеет 1920 на 1200 пикселей и яркость 300 нит.",
+    "seller_attributes": "",
+    "attribute": "диагональ экрана"
+  },
+  "prediction": {
+    "status": "found",
+    "value": "12\"",
+    "evidence": [
+      {
+        "field": "description",
+        "quote": "1920 на 1200 пикселей"
+      }
+    ]
+  },
+  "seconds": 8.969
+}
